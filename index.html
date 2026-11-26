@@ -20,15 +20,16 @@
             <h2 class="text-mist-200 font-bold m-1 text-center">Browse</h2>
             <hr class="mb-2 border-mist-50 border">
             <ul id="productShelf" class="flex flex-wrap gap-6 justify-center">
-                <template>
-                    <li class="flex flex-col bg-gray-700 w-50 p-3 rounded-lg border border-white">
-                        <img src="" alt="" class="bg-white rounded-md border border-white">
-                        <div class="flex mt-2 p-1 rounded-md border border-white grow">
-                            <div class="flex flex-col grow">
-                                <p class="font-bold">Title</p>
-                                <p class="font-thin">$pri.ce</p>
+                <template id="productCard">
+                    <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
+                        <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
+                        <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                            <div class="flex flex-col grow mr-1">
+                                <p class="cardTitle font-semibold text-mist-900 tracking-tight">Title</p>
+                                <hr>
+                                <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
                             </div>
-                            <button class="w-10 h-10 text-gray-200 bg-gray-500 border border-blue-300 rounded-md">+</button>
+                            <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">+</button>
                         </div>
                     </li>
                 </template>
