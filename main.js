@@ -1,4 +1,5 @@
 import { setCardShelf } from "./cards.js";
+import { setCache, getCache, delCache, flushCache } from "./cache.js";
 
 document.addEventListener("DOMContentLoaded", ()=>{
 // Set up product shelf
@@ -9,8 +10,6 @@ const setCards = (products, maxLength)=> { setCardShelf(products, maxLength, pro
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let myProducts = [];
-
-
 
 // Get products to display
 fetch(dataURL)
