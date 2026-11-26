@@ -3,11 +3,11 @@ export { setCardShelf };
 /**
  * Sets the product shelf to consist of the passed array of products, displaying, at most, the passed in number
  * @param {Array} products 
- * @param {number} maxProducts 
+ * @param {number} maxLength 
  */
-function setCardShelf(products, maxProducts, target, template){
+function setCardShelf(products, maxLength, target, template){
     // Set the number of products we want to display, or less if there aren't enough products
-    const numberOfProductsToDisplay = (products.length>=maxProducts)? maxProducts : products.length;
+    const numberOfProductsToDisplay = (products.length>=maxLength)? maxLength : products.length;
 
     // Wipe previous products
     target.replaceChildren();

@@ -1,12 +1,14 @@
 import { setCardShelf } from "./cards.js";
 
 document.addEventListener("DOMContentLoaded", ()=>{
-// Get node to insert under
+// Set up product shelf
 const productShelf = document.querySelector("ul#productShelf");
+const productCardTemplate = document.querySelector("template#productCard");
+// Helper
+const setCards = (products, maxLength)=> { setCardShelf(products, maxLength, productShelf, productCardTemplate); };
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let myProducts = [];
-const productCardTemplate = document.querySelector("template#productCard");
 
 
 
@@ -18,7 +20,7 @@ fetch(dataURL)
         myProducts = data.products;
 
         // Display all products
-        setCardShelf(myProducts, myProducts.length, productShelf, productCardTemplate);
+        setCards(myProducts, myProducts.length);
     })
     .catch( err => console.error(err)); // Print to console for now - TODO
 });
