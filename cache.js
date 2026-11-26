@@ -1,4 +1,4 @@
-export { setCache, getCache, delCache, flushCache };
+export { setCache, getCache, isCached, delCache, flushCache };
 
 function setCache(key, value){
     localStorage.setItem(`${key}`, JSON.stringify(value));
@@ -8,10 +8,19 @@ function setCache(key, value){
 
 function getCache(key){
     const result = localStorage.getItem(`${key}`);
-    if(result){
+    if(result !== null){
         return JSON.parse(localStorage.getItem(`${key}`)) 
     } else {
         return result;
+    }
+}
+
+function isCached(key){
+    const result = localStorage.getItem(`${key}`);
+    if(result !== null){
+        return true;
+    } else {
+        return false;
     }
 }
 

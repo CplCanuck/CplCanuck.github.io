@@ -1,25 +1,33 @@
 import { setCardShelf } from "./cards.js";
-import { setCache, getCache, delCache, flushCache } from "./cache.js";
+import { setCache, getCache, isCached, delCache, flushCache } from "./cache.js";
 
 document.addEventListener("DOMContentLoaded", ()=>{
 // Set up product shelf
 const productShelf = document.querySelector("ul#productShelf");
 const productCardTemplate = document.querySelector("template#productCard");
 // Helper
-const setCards = (products, maxLength)=> { setCardShelf(products, maxLength, productShelf, productCardTemplate); };
+const setCards = (products)=> { setCardShelf(products, products.length, productShelf, productCardTemplate); };
 
 const dataURL = "https://dummyjson.com/products?limit=100";
-let myProducts = [];
+let products = [];
+const productsKey = "products"
 
-// Get products to display
-fetch(dataURL)
-    .then( resp => resp.json())
-    .then( data => {
-        // Cache products
-        myProducts = data.products;
 
-        // Display all products
-        setCards(myProducts, myProducts.length);
-    })
-    .catch( err => console.error(err)); // Print to console for now - TODO
+if(!isCached(productsKey)){
+    // If not cached, get products to display
+    fetch(dataURL)
+        .then( resp => resp.json())
+        .then( data => {
+            // Cache products
+            products = data.products;
+            setCache(productsKey, products);
+    
+            // Display all products
+            setCards(products);
+        })
+        .catch( err => console.error(err)); // Print to console for now - TODO
+} else {
+    products = getCache(productsKey);
+    setCards(products);
+}
 });
