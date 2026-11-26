@@ -27,6 +27,8 @@ function createCard(product, template){
     // img tag
     const img = li.querySelector("img");
     img.src = product.thumbnail;
+    img.title = product.title;
+    img.alt = product.title;
     img.addEventListener("click", (e)=>{ onImgClick(product); });
 
     // p tag - title
