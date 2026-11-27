@@ -1,10 +1,11 @@
-import { setCardShelf } from "./cards.js";
+import { setCardShelf, setLoadingCards } from "./cards.js";
 import { setCache, getCache, isCached, delCache, flushCache } from "./cache.js";
 
 document.addEventListener("DOMContentLoaded", ()=>{
 // Set up product shelf
 const productShelf = document.querySelector("ul#productShelf");
 const productCardTemplate = document.querySelector("template#productCard");
+const loadingCardTemplate = document.querySelector("template#loadingCard");
 // Helper
 const setCards = (products)=> { setCardShelf(products, products.length, productShelf, productCardTemplate); };
 
@@ -14,6 +15,9 @@ const productsKey = "products"
 
 
 if(!isCached(productsKey)){
+    // Start card loading animations
+    setLoadingCards(20, productShelf, loadingCardTemplate);
+
     // If not cached, get products to display
     fetch(dataURL)
         .then( resp => resp.json())
@@ -29,5 +33,6 @@ if(!isCached(productsKey)){
 } else {
     products = getCache(productsKey);
     setCards(products);
+    flushCache();
 }
 });
