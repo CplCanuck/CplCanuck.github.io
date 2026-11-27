@@ -247,11 +247,26 @@
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
   .h-36 {
     height: calc(var(--spacing) * 36);
+  }
+  .h-40 {
+    height: calc(var(--spacing) * 40);
+  }
+  .h-42 {
+    height: calc(var(--spacing) * 42);
+  }
+  .h-43 {
+    height: calc(var(--spacing) * 43);
+  }
+  .h-44 {
+    height: calc(var(--spacing) * 44);
   }
   .h-full {
     height: 100%;
