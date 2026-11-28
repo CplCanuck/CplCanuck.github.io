@@ -96,16 +96,48 @@
         <p>Shopping Cart View</p>
     </section>
     <dialog id="aboutUs" class="m-auto w-full max-w-md rounded-sm bg-mist-50 p-5 shadow-sm backdrop:bg-black/20">
-        <p>About us Dialog/Popup</p>
-        <button id="aboutUsExit">X</button>
+        <div class="flex items-center justify-between border-b border-mist-200 pb-4">
+            <h1 class="text-xl font-bold text-mist-900">About Us</h1>
+            <button id="aboutUsExit" class="flex h-8 w-8 items-center justify-center rounded-lg bg-mist-200 text-mist-500 transition-colors hover:bg-mist-400/70 hover:text-mist-900 focus:outline-none focus:ring-2 focus:ring-mist-400">
+                X
+            </button>
+        </div>
+
+        <div class="mt-5 space-y-3 text-sm text-mist-700">
+            <div class="space-y-1">
+                <p>This website is an online store mock-up, made for <span class="font-medium text-mist-900">COMP 3512's Assignment 2</span>.</p>
+                <p><a href="https://github.com/CplCanuck/CplCanuck.github.io" target="_blank" class="font-medium text-mist-900 underline underline-offset-2 transition-colors hover:text-mist-600">This</a> was a solo project by <a href="https://thomas-ryns.com/" target="_blank" class="font-medium text-mist-900 underline underline-offset-2 transition-colors hover:text-mist-600">me</a>.</p>
+            </div>
+
+            <div class="rounded-xl border border-mist-200 bg-mist-100/70 p-4">
+                <p class="mb-2 text-xs font-bold text-mist-500">Technologies used:</p>
+                <ul class="list-disc list-inside space-y-1.5 text-mist-800">
+                    <li>Tailwind CSS</li>
+                    <li>HTML</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="rounded-xl border border-mist-200 bg-mist-100/70 p-4">
+                <p class="mb-2 text-xs font-bold text-mist-500">Other tools used:</p>
+                <ul class="list-disc list-inside space-y-1.5 text-mist-800">
+                    <li>VSCode</li>
+                    <li>Git</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-6 flex justify-end border-t border-mist-200 pt-4">
+            <button id="aboutUsClose" class="rounded-lg bg-mist-800 px-4 py-2 text-sm font-medium text-mist-50 shadow-xs transition-colors hover:bg-mist-700 focus:outline-none focus:ring-2 focus:ring-mist-500 focus:ring-offset-2 focus:ring-offset-mist-50">
+                Close
+            </button>
+        </div>
     </dialog>
     <footer class="border-t-2 border-mist-700 bg-mist-950 text-mist-100 py-6 px-4 flex justify-center items-center gap-4 font-medium text-sm">
-        <a href="https://github.com/CplCanuck/CplCanuck.github.io"
+        <a href="https://github.com/CplCanuck/CplCanuck.github.io" target="_blank"
             class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
             Project GitHub
         </a>
         <span class="text-mist-100/30 select-none">|</span>
-        <a href="https://github.com/CplCanuck"
+        <a href="https://github.com/CplCanuck" target="_blank"
             class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
             Personal GitHub
         </a>

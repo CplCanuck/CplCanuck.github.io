@@ -37,9 +37,6 @@ const Views = Object.freeze({
     Driver Code
     -=-=-=-=-=-
 */
-
-// TODO: Hook up eventListeners to header links to change between pages using setView(<view>)
-
 flushCache(); //! TEST
 // Page Start up
 (()=> {
@@ -59,7 +56,6 @@ console.log(tags);
     Functions
     -=-=-=-=-=-
 */
-
 /* Helper Functions */
 function setShelfError(text){
     shelfError.textContent = text;
@@ -200,6 +196,7 @@ function generateProductTags(){
 /* About Us Dialog/Popup Functions */
 function addAboutUsLinks(){
     aboutUsPopup.querySelector("button#aboutUsExit").addEventListener("click", ()=>{ disableAboutUs(); });
+    aboutUsPopup.querySelector("button#aboutUsClose").addEventListener("click", ()=>{ disableAboutUs(); });
 }
 
 function enableAboutUs(){
