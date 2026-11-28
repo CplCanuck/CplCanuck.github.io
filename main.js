@@ -2,6 +2,11 @@ import { setCardShelf, setLoadingCards, clearCardShelf } from "./modules/cards.j
 import { setCache, getCache, isCached, delCache, flushCache } from "./modules/cache.js";
 
 document.addEventListener("DOMContentLoaded", ()=>{
+/* 
+
+    Variables
+
+*/
 // Get nodes from document
 const productShelf = document.querySelector("ul#productShelf");
 const productCardTemplate = document.querySelector("template#productCard");
@@ -23,9 +28,17 @@ const Views = Object.freeze({
 });
 
 
+
+/*
+
+    Driver Code
+
+*/
+
 flushCache(); //! TEST
 displayAllProducts();
 setView(Views.BROWSE);
+
 
 
 /*
@@ -45,6 +58,7 @@ function clearShelfError(){
     shelfError.classList.add("hidden");
 }
 
+/* Browse View Functions */
 async function fetchProducts() {
     if (!isCached(productsKey)){
         // Start card loading animations
@@ -93,8 +107,14 @@ async function fetchProducts() {
 }
 
 async function displayAllProducts(){
+    // Clear any errors
+    clearShelfError();
+
+    // populate the products array if it hasn't been yet
     if(products.length === 0)
         await fetchProducts();
+
+    // Display available products
     setCards(products);
 }
 
