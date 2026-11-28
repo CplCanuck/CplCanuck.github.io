@@ -8,7 +8,7 @@
     <script src="./main.js" type="module"></script>
 </head>
 
-<body class="bg-mist-50">
+<body class="bg-mist-50 min-h-screen flex flex-col">
     <header class="flex justify-between">
         <div class="items-center">
             <img src="./images/defaultThumbnail.webp" alt="Logo">
@@ -35,10 +35,10 @@
             </div>
         </div>
     </header>
-    <section id="homeView" class="view">
+    <section id="homeView" class="view flex-1">
         <p>Home View</p>
     </section>
-    <section id="browseView" class="view hidden">
+    <section id="browseView" class="view flex-1 hidden">
         <div class="flex">
             <div class="bg-mist-600 p-6 m-2 rounded-md">
                 <h2 class="text-mist-200 font-bold m-1 text-center">Browse</h2>
@@ -84,10 +84,10 @@
             </div>
         </div>
     </section>
-    <section id="singleProductView" class="view hidden">
+    <section id="singleProductView" class="view flex-1 hidden">
         <p>Single Product View</p>
     </section>
-    <section id="shoppingCartView" class="view hidden">
+    <section id="shoppingCartView" class="view flex-1 hidden">
         <p>Shopping Cart View</p>
     </section>
     <dialog id="aboutUs">
