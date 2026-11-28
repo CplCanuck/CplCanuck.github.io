@@ -1,4 +1,4 @@
-export { setCardShelf, setLoadingCards };
+export { setCardShelf, setLoadingCards, clearCardShelf };
 
 /**
  * Sets the product shelf to consist of the passed array of products, displaying, at most, the passed in number
@@ -28,6 +28,12 @@ function setLoadingCards(maxLength, target, template){
     for(let i = 0; i < maxLength; i++){
         target.appendChild(template.content.cloneNode(true));
     }
+}
+
+
+
+function clearCardShelf(target){
+    target.replaceChildren();
 }
 
 
