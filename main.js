@@ -35,6 +35,8 @@ const Views = Object.freeze({
 
 */
 
+// TODO: Hook up eventListeners to header links to change between pages using setView(<view>)
+
 flushCache(); //! TEST
 displayAllProducts();
 setView(Views.BROWSE);
