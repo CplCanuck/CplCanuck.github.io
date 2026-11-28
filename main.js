@@ -37,7 +37,7 @@ const Views = Object.freeze({
 
 flushCache(); //! TEST
 displayAllProducts();
-setView(Views.HOME);
+setView(Views.BROWSE);
 
 
 

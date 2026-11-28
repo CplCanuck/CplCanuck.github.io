@@ -9,28 +9,32 @@
 </head>
 
 <body class="bg-mist-50 min-h-screen flex flex-col">
-    <header class="flex justify-between">
-        <div class="items-center">
-            <img src="./images/defaultThumbnail.webp" alt="Logo">
-        </div>
+    <header class="border-b-2 border-mist-700 bg-mist-950 text-mist-100 py-4 px-6 flex justify-between items-center font-medium text-sm">
         <div class="flex items-center">
-            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+            <a href="#" class="flex items-center">
+                <img src="./images/defaultThumbnail.webp" alt="Logo" class="h-8 w-auto">
+            </a>
+        </div>
+
+        <nav class="flex items-center gap-4">
+            <a href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Home
-            </p>
-            <p>|</p>
-            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+            </a>
+            <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+            <a href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Browse
-            </p>
-            <p>|</p>
-            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+            </a>
+            <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+            <a href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 About
-            </p>
-        </div>
-        <div class="flex items-center">
-            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+            </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <a href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Cart
-            </p>
-            <div class="bg-emerald-500 w-fit h-fit m-1 p-2 rounded-full">
+            </a>
+            <div class="bg-mist-600 text-mist-50 font-bold text-xs min-w-6 h-6 px-2 flex items-center justify-center rounded-full shadow-sm border border-mist-400/30">
                 <p id="cartCounter">0</p>
             </div>
         </div>
@@ -38,10 +42,10 @@
     <section id="homeView" class="view flex-1">
         <p>Home View</p>
     </section>
-    <section id="browseView" class="view flex-1 hidden">
+    <section id="browseView" class="view flex-1 text-mist-900 hidden">
         <div class="flex">
-            <div class="bg-mist-600 p-6 m-2 rounded-md">
-                <h2 class="text-mist-200 font-bold m-1 text-center">Browse</h2>
+            <div class="bg-mist-300 p-6 m-2 rounded-md">
+                <h2 class="font-bold m-1 text-center">Browse</h2>
                 <hr class="mb-2 border-mist-50 border">
                 <div id="shelfErrorDisplay" class="flex justify-center">
                     <p class="bg-rose-300 mb-2 p-2 rounded-md hidden">Error: 404</p>
@@ -52,7 +56,7 @@
                             <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
                             <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
                                 <div class="flex flex-col grow mr-1">
-                                    <p class="cardTitle font-semibold text-mist-900 tracking-tight">Title</p>
+                                    <p class="cardTitle font-semibold tracking-tight">Title</p>
                                     <hr>
                                     <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
                                 </div>
@@ -93,10 +97,16 @@
     <dialog id="aboutUs">
         <p>About us Dialog/Popup</p>
     </dialog>
-    <footer>
-        <h2 class="text-3xl font-bold text-mist-700 m-2 text-center">
-            Footer
-        </h2>
+    <footer class="border-t-2 border-mist-700 bg-mist-950 text-mist-100 py-6 px-4 flex justify-center items-center gap-4 font-medium text-sm">
+        <a href="https://github.com/CplCanuck/CplCanuck.github.io"
+            class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
+            Personal GitHub
+        </a>
+        <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+        <a href="https://github.com/CplCanuck"
+            class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
+            Project GitHub
+        </a>
     </footer>
 </body>
 </html>
