@@ -41,9 +41,9 @@ flushCache(); //! TEST
 // Page Start up
 (()=> {
     addHeaderLinks();
-    addAboutUsLinks();
+    addAboutUsButtonHandlers();
     displayAllProducts();
-    setView(Views.SINGLE_PRODUCT);
+    setView(Views.HOME);
 })();
 
 console.log(categories);
@@ -194,7 +194,7 @@ function generateProductTags(){
 }
 
 /* About Us Dialog/Popup Functions */
-function addAboutUsLinks(){
+function addAboutUsButtonHandlers(){
     aboutUsPopup.querySelector("button#aboutUsExit").addEventListener("click", ()=>{ disableAboutUs(); });
     aboutUsPopup.querySelector("button#aboutUsClose").addEventListener("click", ()=>{ disableAboutUs(); });
 }

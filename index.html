@@ -40,9 +40,75 @@
             </div>
         </div>
     </header>
-    <section id="homeView" class="view flex-1">
-        <p>Home View</p>
+
+    <section id="homeView" class="view flex-1 bg-mist-50 text-mist-950">
+        <!-- Perpetual Sale Banner if time: https://codepen.io/jamesbarnett/pen/kQebQO -->
+        <!-- <div class="border-b border-mist-800 bg-mist-900 text-mist-50">
+            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-2.5 text-center">
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <p class="text-sm font-medium tracking-wide text-mist-100">
+                    Perpetual sale! Can't you feel that sense of urgency?!
+                    </p>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="mx-auto max-w-7xl px-4 pt-6 pb-10">
+            <div id="heroImage" class="relative h-64 overflow-hidden rounded-sm bg-neutral-900 shadow-sm">
+                <img src="./images/defaultThumbnail.webp" alt="Hero Image" class="h-full w-full object-cover object-center" />
+                <div class="absolute inset-0 z-10 flex flex-col justify-end p-6">
+                    <div class="max-w-xl space-y-1.5">
+                        <h2 class="text-2xl font-bold text-white">
+                            Welcome!
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 pb-16">
+            <div class="mb-6 flex flex-col justify-between gap-2 border-b border-mist-200 pb-4">
+                <div>
+                    <h1 class="mt-0.5 text-2xl font-bold text-mist-950">
+                        Featured Products
+                    </h1>
+                </div>
+            </div>
+
+            <ul id="featuredProductsShelf" class="flex gap-5">
+                <!-- Remove After Properly Implimented -->
+                <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
+                    <img src="./images/defaultThumbnail.webp" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
+                    <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                        <div class="flex flex-col grow mr-1">
+                            <p class="cardTitle font-semibold">Example Content</p>
+                            <hr>
+                            <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
+                        </div>
+                        <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
+                            +
+                        </button>
+                    </div>
+                </li>
+                <template id="productCard">
+                    <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
+                        <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
+                        <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                            <div class="flex flex-col grow mr-1">
+                                <p class="cardTitle font-semibold tracking-tight">Title</p>
+                                <hr>
+                                <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
+                            </div>
+                            <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
+                                +
+                            </button>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
     </section>
+
     <section id="browseView" class="view flex-1 text-mist-900 hidden">
         <div class="flex">
             <div class="bg-mist-300 p-6 m-2 rounded-md">
@@ -89,12 +155,15 @@
             </div>
         </div>
     </section>
+
     <section id="singleProductView" class="view flex-1 hidden">
         <p>Single Product View</p>
     </section>
+
     <section id="shoppingCartView" class="view flex-1 hidden">
         <p>Shopping Cart View</p>
     </section>
+
     <dialog id="aboutUs" class="m-auto w-full max-w-md rounded-sm bg-mist-50 p-5 shadow-sm backdrop:bg-black/20">
         <div class="flex items-center justify-between border-b border-mist-200 pb-4">
             <h1 class="text-xl font-bold text-mist-900">About Us</h1>
@@ -131,6 +200,7 @@
             </button>
         </div>
     </dialog>
+
     <footer class="border-t-2 border-mist-700 bg-mist-950 text-mist-100 py-6 px-4 flex justify-center items-center gap-4 font-medium text-sm">
         <a href="https://github.com/CplCanuck/CplCanuck.github.io" target="_blank"
             class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
