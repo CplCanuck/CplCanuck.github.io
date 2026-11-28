@@ -199,16 +199,15 @@ function generateProductTags(){
 
 /* About Us Dialog/Popup Functions */
 function addAboutUsLinks(){
-    
+    aboutUsPopup.querySelector("button#aboutUsExit").addEventListener("click", ()=>{ disableAboutUs(); });
 }
 
 function enableAboutUs(){
-    console.log("enableAboutUs");
     aboutUsPopup.showModal();
 }
 
 function disableAboutUs(){
-
+    aboutUsPopup.close();
 }
 
 /* View Functions */
