@@ -13,6 +13,7 @@ const productCardTemplate = document.querySelector("template#productCard");
 const loadingCardTemplate = document.querySelector("template#loadingCard");
 const shelfError = document.querySelector("div#shelfErrorDisplay p");
 const viewNodes = document.querySelectorAll(".view");
+const aboutUsPopup = document.querySelector("dialog#aboutUs");
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
@@ -198,11 +199,12 @@ function generateProductTags(){
 
 /* About Us Dialog/Popup Functions */
 function addAboutUsLinks(){
-
+    
 }
 
 function enableAboutUs(){
     console.log("enableAboutUs");
+    aboutUsPopup.showModal();
 }
 
 function disableAboutUs(){

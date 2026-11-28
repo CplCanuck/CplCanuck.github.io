@@ -21,11 +21,11 @@
             <a id="headerHome" href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Home
             </a>
-            <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+            <span class="text-mist-100/30 select-none">|</span>
             <a id="headerBrowse" href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Browse
             </a>
-            <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+            <span class="text-mist-100/30 select-none">|</span>
             <a id="headerAbout" href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 About
             </a>
@@ -68,7 +68,7 @@
                         </li>
                     </template>
                     <template id="loadingCard">
-                        <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md animate-pulse" aria-busy="true" aria-label="Loading product">
+                        <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md animate-pulse">
                             <div class="h-43 w-full bg-neutral-50 rounded-t-lg overflow-hidden">
                                 <img src="./images/defaultThumbnail.webp" alt="" class="w-full h-full object-cover opacity-40">
                             </div>
@@ -95,15 +95,16 @@
     <section id="shoppingCartView" class="view flex-1 hidden">
         <p>Shopping Cart View</p>
     </section>
-    <dialog id="aboutUs">
+    <dialog id="aboutUs" class="m-auto w-full max-w-md rounded-sm bg-mist-50 p-5 shadow-sm backdrop:bg-black/20">
         <p>About us Dialog/Popup</p>
+        <button id="aboutUsExit">X</button>
     </dialog>
     <footer class="border-t-2 border-mist-700 bg-mist-950 text-mist-100 py-6 px-4 flex justify-center items-center gap-4 font-medium text-sm">
         <a href="https://github.com/CplCanuck/CplCanuck.github.io"
             class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
             Project GitHub
         </a>
-        <span class="text-mist-100/30 select-none" aria-hidden="true">|</span>
+        <span class="text-mist-100/30 select-none">|</span>
         <a href="https://github.com/CplCanuck"
             class="text-mist-300 hover:text-mist-100 underline underline-offset-4 transition-colors">
             Personal GitHub
