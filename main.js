@@ -7,6 +7,7 @@ const productShelf = document.querySelector("ul#productShelf");
 const productCardTemplate = document.querySelector("template#productCard");
 const loadingCardTemplate = document.querySelector("template#loadingCard");
 const shelfError = document.querySelector("div#shelfErrorDisplay p");
+const viewNodes = document.querySelectorAll(".view");
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
@@ -23,8 +24,8 @@ const Views = Object.freeze({
 
 
 flushCache(); //! TEST
-fetchProducts();
-
+displayAllProducts();
+setView(Views.BROWSE);
 
 
 /*
@@ -50,13 +51,11 @@ async function fetchProducts() {
         setLoadingCards(20, productShelf, loadingCardTemplate);
 
         // If not cached, get products to display
-        fetch(dataURL)
+        await fetch(dataURL)
             .then( resp => {
                 // Make sure we get a response back from the API
                 // Errors from docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
                 if (!resp.ok) throw new Error(`API Call Error ${resp.status}: ${resp.statusText}`);
-
-                console.log(resp instanceof Response);
                 
                 return resp.json();
             })
@@ -69,9 +68,6 @@ async function fetchProducts() {
                 // Cache products
                 products = data.products;
                 setCache(productsKey, products);
-        
-                // Display all products
-                setCards(products);
             })
             .catch( error => {
                 // Error handling
@@ -93,29 +89,28 @@ async function fetchProducts() {
             }); 
     } else {
         products = getCache(productsKey);
-        setCards(products);
     }
+}
+
+async function displayAllProducts(){
+    if(products.length === 0)
+        await fetchProducts();
+    setCards(products);
 }
 
 /* View Functions */
 function setView(view){
-    switch(view){
-        case Views.HOME:
-            console.log(view);
-            break;
-        case Views.BROWSE:
-            console.log(view);
-            break;
-        case Views.SINGLE_PRODUCT:
-            console.log(view);
-            break;
-        case Views.SHOPPING_CART:
-            console.log(view);
-            break;
-        default:
-            console.log(view);
-            break;
+    const validViews = Object.values(Views); // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values
+    if(validViews.includes(view)){
+        hideViews();
+        document.querySelector(`#${view}`).classList.remove("hidden");
+    } else {
+        console.error(`${view} is an invalid view`);
     }
+}
+
+function hideViews(){
+    viewNodes.forEach((v)=>{ v.classList.add("hidden"); });
 }
 
 /* Aliased Functions */
