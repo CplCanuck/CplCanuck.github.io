@@ -12,52 +12,51 @@
     <h1 class="text-3xl font-bold text-mist-700 m-2 text-center">
         Assignment 2
     </h1>
-    <div class="flex">
-        <div>
-            <p>alotoftextalotoftextalotoftext</p>
-        </div>
-        <div class="bg-mist-600 p-6 m-2 rounded-md">
-            <h2 class="text-mist-200 font-bold m-1 text-center">Browse</h2>
-            <hr class="mb-2 border-mist-50 border">
-            <div id="shelfErrorDisplay" class="flex justify-center">
-                <p class="bg-rose-300 mb-2 p-2 rounded-md hidden">Error: 404</p>
+    <section id="browseView">
+        <div class="flex">
+            <div class="bg-mist-600 p-6 m-2 rounded-md">
+                <h2 class="text-mist-200 font-bold m-1 text-center">Browse</h2>
+                <hr class="mb-2 border-mist-50 border">
+                <div id="shelfErrorDisplay" class="flex justify-center">
+                    <p class="bg-rose-300 mb-2 p-2 rounded-md hidden">Error: 404</p>
+                </div>
+                <ul id="productShelf" class="flex flex-wrap gap-6 justify-center">
+                    <template id="productCard">
+                        <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
+                            <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
+                            <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                                <div class="flex flex-col grow mr-1">
+                                    <p class="cardTitle font-semibold text-mist-900 tracking-tight">Title</p>
+                                    <hr>
+                                    <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
+                                </div>
+                                <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
+                                    +
+                                </button>
+                            </div>
+                        </li>
+                    </template>
+                    <template id="loadingCard">
+                        <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md animate-pulse" aria-busy="true" aria-label="Loading product">
+                            <div class="h-43 w-full bg-neutral-50 rounded-t-lg overflow-hidden">
+                                <img src="./images/defaultThumbnail.webp" alt="" class="w-full h-full object-cover opacity-40">
+                            </div>
+                            <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                                <div class="flex flex-col grow mr-1.5 gap-1.5">
+                                    <div class="h-10 w-3/4 rounded bg-mist-500/40"></div>
+                                    <hr class="border-mist-500/30">
+                                    <div class="h-3.5 w-1/3 rounded bg-mist-500/40"></div>
+                                    <div class="h-3.5"></div>
+                                </div>
+                                <div class="flex-none w-10 h-10 bg-emerald-700/40 border border-emerald-400/20 rounded-lg flex items-center justify-center text-white/60 select-none">
+                                    +
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
             </div>
-            <ul id="productShelf" class="flex flex-wrap gap-6 justify-center">
-                <template id="productCard">
-                    <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
-                        <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
-                        <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
-                            <div class="flex flex-col grow mr-1">
-                                <p class="cardTitle font-semibold text-mist-900 tracking-tight">Title</p>
-                                <hr>
-                                <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
-                            </div>
-                            <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
-                                +
-                            </button>
-                        </div>
-                    </li>
-                </template>
-                <template id="loadingCard">
-                    <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md animate-pulse" aria-busy="true" aria-label="Loading product">
-                        <div class="h-43 w-full bg-neutral-50 rounded-t-lg overflow-hidden">
-                            <img src="./images/defaultThumbnail.webp" alt="" class="w-full h-full object-cover opacity-40">
-                        </div>
-                        <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
-                            <div class="flex flex-col grow mr-1.5 gap-1.5">
-                                <div class="h-10 w-3/4 rounded bg-mist-500/40"></div>
-                                <hr class="border-mist-500/30">
-                                <div class="h-3.5 w-1/3 rounded bg-mist-500/40"></div>
-                                <div class="h-3.5"></div>
-                            </div>
-                            <div class="flex-none w-10 h-10 bg-emerald-700/40 border border-emerald-400/20 rounded-lg flex items-center justify-center text-white/60 select-none">
-                                +
-                            </div>
-                        </div>
-                    </li>
-                </template>
-            </ul>
         </div>
-    </div>
+    </section>
 </body>
 </html>
