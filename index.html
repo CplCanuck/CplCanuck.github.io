@@ -9,10 +9,31 @@
 </head>
 
 <body class="bg-mist-50">
-    <header>
-        <h1 class="text-3xl font-bold text-mist-700 m-2 text-center">
-            Assignment 2 - Header
-        </h1>
+    <header class="flex justify-between">
+        <div class="items-center">
+            <img src="./images/defaultThumbnail.webp" alt="Logo">
+        </div>
+        <div class="flex items-center">
+            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+                Home
+            </p>
+            <p>|</p>
+            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+                Browse
+            </p>
+            <p>|</p>
+            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+                About
+            </p>
+        </div>
+        <div class="flex items-center">
+            <p class="text-sm font-bold text-mist-700 m-1 text-center">
+                Cart
+            </p>
+            <div class="bg-emerald-500 w-fit h-fit m-1 p-2 rounded-full">
+                <p id="cartCounter">0</p>
+            </div>
+        </div>
     </header>
     <section id="homeView" class="view">
         <p>Home View</p>
@@ -69,7 +90,7 @@
     <section id="shoppingCartView" class="view hidden">
         <p>Shopping Cart View</p>
     </section>
-    <dialog id="aboutUs" class="hidden">
+    <dialog id="aboutUs">
         <p>About us Dialog/Popup</p>
     </dialog>
     <footer>
