@@ -3,9 +3,9 @@ import { setCache, getCache, isCached, delCache, flushCache } from "./modules/ca
 
 document.addEventListener("DOMContentLoaded", ()=>{
 /* 
-
+    -=-=-=-=-=-
     Variables
-
+    -=-=-=-=-=-
 */
 // Get nodes from document
 const productShelf = document.querySelector("ul#productShelf");
@@ -16,6 +16,8 @@ const viewNodes = document.querySelectorAll(".view");
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
+const categories = new Set();
+const tags = new Set();
 const productsKey = "products"
 
 // Set view enums(ish)
@@ -30,23 +32,27 @@ const Views = Object.freeze({
 
 
 /*
-
+    -=-=-=-=-=-
     Driver Code
-
+    -=-=-=-=-=-
 */
 
 // TODO: Hook up eventListeners to header links to change between pages using setView(<view>)
 
 flushCache(); //! TEST
+addHeaderLinks();
 displayAllProducts();
-setView(Views.BROWSE);
+setView(Views.SINGLE_PRODUCT);
+
+console.log(categories);
+console.log(tags);
 
 
 
 /*
-
+    -=-=-=-=-=-
     Functions
-
+    -=-=-=-=-=-
 */
 
 /* Helper Functions */
@@ -59,6 +65,36 @@ function clearShelfError(){
     shelfError.textContent = "";
     shelfError.classList.add("hidden");
 }
+
+/* Header Functions */
+function addHeaderLinks(){
+    // I'm fine querying the document in this function, since this should only be called once at on page startup.
+    const nav = document.querySelector("nav#headerLinks");
+
+    nav.addEventListener("click", (e)=>{
+        const a = e.target;
+        // Make sure the target is a link
+        if(a.nodeName !== "A")
+            return;
+
+        switch(a.id){
+            case "headerHome":
+                setView(Views.HOME);
+                break;
+            case "headerBrowse":
+                setView(Views.BROWSE);
+                break;
+            case "headerAbout":
+                enableAboutUs();
+                break;
+            default:
+                console.error(`Could not find view to match ${a.id}`);
+                break;
+        }
+
+    });
+}
+
 
 /* Browse View Functions */
 async function fetchProducts() {
@@ -109,15 +145,61 @@ async function fetchProducts() {
 }
 
 async function displayAllProducts(){
-    // Clear any errors
+    // Clear any displayed errors
     clearShelfError();
 
+    // Generate Product categories and tags
+    await generateProductMetaData();
+
+    // Display available products
+    setCards(products);
+}
+
+async function generateProductMetaData(){
     // populate the products array if it hasn't been yet
     if(products.length === 0)
         await fetchProducts();
 
-    // Display available products
-    setCards(products);
+    // Generate categories and tags from the product(s) we have
+    generateProductCategories();
+    generateProductTags();
+}
+
+function generateProductCategories(){
+    // Early exit if no products exist
+    if(products.length === 0)
+        return false;
+
+    // Add categories to the set
+    products.forEach( (p)=>{
+        categories.add(p.category);
+    } );
+
+    return true;
+}
+
+function generateProductTags(){
+    // Early exit if no products exist
+    if(products.length === 0)
+        return false;
+
+    // Add tags to the set
+    products.forEach( (p)=>{
+        p.tags.forEach( (t)=>{
+            tags.add(t);
+        });
+    });
+
+    return true;
+}
+
+/* About Us Dialog/Popup Functions */
+function enableAboutUs(){
+    console.log("enableAboutUs");
+}
+
+function disableAboutUs(){
+
 }
 
 /* View Functions */
