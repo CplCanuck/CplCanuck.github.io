@@ -40,9 +40,13 @@ const Views = Object.freeze({
 // TODO: Hook up eventListeners to header links to change between pages using setView(<view>)
 
 flushCache(); //! TEST
-addHeaderLinks();
-displayAllProducts();
-setView(Views.SINGLE_PRODUCT);
+// Page Start up
+(()=> {
+    addHeaderLinks();
+    addAboutUsLinks();
+    displayAllProducts();
+    setView(Views.SINGLE_PRODUCT);
+})();
 
 console.log(categories);
 console.log(tags);
@@ -94,7 +98,6 @@ function addHeaderLinks(){
 
     });
 }
-
 
 /* Browse View Functions */
 async function fetchProducts() {
@@ -194,6 +197,10 @@ function generateProductTags(){
 }
 
 /* About Us Dialog/Popup Functions */
+function addAboutUsLinks(){
+
+}
+
 function enableAboutUs(){
     console.log("enableAboutUs");
 }
