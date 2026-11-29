@@ -356,8 +356,17 @@
   .h-43 {
     height: calc(var(--spacing) * 43);
   }
+  .h-48 {
+    height: calc(var(--spacing) * 48);
+  }
+  .h-50 {
+    height: calc(var(--spacing) * 50);
+  }
   .h-64 {
     height: calc(var(--spacing) * 64);
+  }
+  .h-100 {
+    height: calc(var(--spacing) * 100);
   }
   .h-full {
     height: 100%;
@@ -415,6 +424,9 @@
   }
   .max-w-lg {
     max-width: var(--container-lg);
+  }
+  .max-w-max {
+    max-width: max-content;
   }
   .max-w-md {
     max-width: var(--container-md);
@@ -738,6 +750,9 @@
   .bg-mist-600 {
     background-color: var(--color-mist-600);
   }
+  .bg-mist-700 {
+    background-color: var(--color-mist-700);
+  }
   .bg-mist-800 {
     background-color: var(--color-mist-800);
   }
@@ -1042,6 +1057,9 @@
       .hover\:bg-mist-400\/70:hover {
         background-color: color-mix(in oklab, var(--color-mist-400) 70%, transparent);
       }
+    }
+    .hover\:bg-mist-600:hover {
+      background-color: var(--color-mist-600);
     }
     .hover\:bg-mist-700:hover {
       background-color: var(--color-mist-700);

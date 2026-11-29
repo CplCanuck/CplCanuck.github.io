@@ -57,6 +57,7 @@ flushCache(); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
     addBrowseHandlers();
+    addSingleProductHandlers();
     initializeProducts();
 })();
 
@@ -549,6 +550,27 @@ function disableAboutUs(){
 
 
 /* Singe Product View Functions */
+function addSingleProductHandlers(){
+    addSpTabHandlers();
+}
+
+function addSpTabHandlers(){
+    const tab_specifications = document.querySelector("#tab-specifications");
+    const specifications = document.querySelector("#specifications");
+    const tab_reviews = document.querySelector("#tab-reviews");
+    const reviews = document.querySelector("#reviews");
+
+    tab_specifications.addEventListener("click", ()=>{
+        specifications.classList.remove("hidden");
+        reviews.classList.add("hidden");
+    });
+
+    tab_reviews.addEventListener("click", ()=>{
+        reviews.classList.remove("hidden");
+        specifications.classList.add("hidden");
+    });
+}
+
 function setProductDisplay(productId){
     const text = document.querySelector("#singleProductView p");
     text.textContent = `Single Product View - Displaying Product of ID: ${productId}`;
