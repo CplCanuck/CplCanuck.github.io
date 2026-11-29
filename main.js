@@ -17,17 +17,27 @@ const aboutUsPopup = document.querySelector("dialog#aboutUs");
 
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
+let filteredProducts = [];
 const categories = new Set();
 const tags = new Set();
 const productsKey = "products"
 
-// Set view enums(ish)
+// Enums(ish)
 // https://www.geeksforgeeks.org/javascript/enums-in-javascript/
 const Views = Object.freeze({
     HOME: "homeView",
     BROWSE: "browseView",
     SINGLE_PRODUCT: "singleProductView",
     SHOPPING_CART: "shoppingCartView"
+});
+
+const Sorts = Object.freeze({
+    ALPHABETICAL: "alphabetical",
+    ALPHABETICAL_REVERSE: "alphabetical-reverse",
+    PRICE: "price",
+    PRICE_REVERSE: "price-reverse",
+    CATEGORY: "category",
+    CATEGORY_REVERSE: "category-reverse"
 });
 
 
@@ -40,14 +50,12 @@ const Views = Object.freeze({
 flushCache(); //! TEST
 // Page Start up
 (()=> {
+    setView(Views.BROWSE); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
-    displayAllProducts();
-    setView(Views.HOME);
+    addBrowseSortHandler();
+    initializeProducts();
 })();
-
-console.log(categories);
-console.log(tags);
 
 
 
@@ -66,6 +74,7 @@ function clearShelfError(){
     shelfError.textContent = "";
     shelfError.classList.add("hidden");
 }
+
 
 /* Header Functions */
 function addHeaderLinks(){
@@ -100,6 +109,7 @@ function addHeaderLinks(){
     });
 }
 
+
 /* Browse View Functions */
 async function fetchProducts() {
     if (!isCached(productsKey)){
@@ -111,7 +121,7 @@ async function fetchProducts() {
             .then( resp => {
                 // Make sure we get a response back from the API
                 // Errors from docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
-                if (!resp.ok) throw new Error(`API Call Error ${resp.status}: ${resp.statusText}`);
+                if (!resp.ok) throw new Error(`API Call Error ${resp.status}: ${resp.statusText}. Try refreshing the Page.`);
                 
                 return resp.json();
             })
@@ -124,12 +134,16 @@ async function fetchProducts() {
                 // Cache products
                 products = data.products;
                 setCache(productsKey, products);
+
+                console.log(products); //! TEST
             })
             .catch( error => {
                 // Error handling
                 /* Might show the user an unsecure error
                 (As in a security risk/showing how the code works?)
-                if I haven't thought of all the errors this could be catching */
+                if I haven't thought of all the errors this could be catching.
+                Also I'm not sure how I feel about showing the errors to the
+                end user in the first place, but oh well, I guess.*/
 
                 // Catch JSON not parsing correctly
                 if (error instanceof SyntaxError){
@@ -148,22 +162,115 @@ async function fetchProducts() {
     }
 }
 
-async function displayAllProducts(){
+function addBrowseSortHandler(){
+    document.querySelector("select#productSort").addEventListener("change", (e)=>{
+        sortProducts(e.target.value);
+    });
+}
+
+function sortProducts(type){
+    switch(type){
+        case Sorts.ALPHABETICAL:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.title < b.title){
+                    return -1;
+                } else if (a.title > b.title) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        case Sorts.ALPHABETICAL_REVERSE:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.title < b.title){
+                    return 1;
+                } else if (a.title > b.title) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        case Sorts.PRICE:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.price < b.price){
+                    return -1;
+                } else if (a.price > b.price) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        case Sorts.PRICE_REVERSE:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.price < b.price){
+                    return 1;
+                } else if (a.price > b.price) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        case Sorts.CATEGORY:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.category < b.category){
+                    return -1;
+                } else if (a.category > b.category) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        case Sorts.CATEGORY_REVERSE:
+            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+                if(a.category < b.category){
+                    return 1;
+                } else if (a.category > b.category) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            });
+            break;
+        default:
+            console.error(`Unsupported Sorting type: ${type}`);
+            break;
+    }
+
+    displayProducts();
+}
+
+function displayProducts(){
     // Clear any displayed errors
     clearShelfError();
 
-    // Generate Product categories and tags
-    await generateProductMetaData();
-
-    // Display available products
-    setCards(products);
+    if(filteredProducts.length === 0){
+        clearShelf();
+        setShelfError("No matching products");
+    } else {
+        setCards(filteredProducts);
+    }
 }
 
-async function generateProductMetaData(){
+async function initializeProducts(){
     // populate the products array if it hasn't been yet
     if(products.length === 0)
         await fetchProducts();
+    
+    // Generate Product categories and tags
+    if (categories.length === 0 || tags.length === 0)
+        await generateProductMetaData();
+    
+    // Display all available products
+    filteredProducts = products.slice(); // Make a copy
+    displayProducts();
+}
 
+async function generateProductMetaData(){
     // Generate categories and tags from the product(s) we have
     generateProductCategories();
     generateProductTags();
@@ -197,6 +304,7 @@ function generateProductTags(){
     return true;
 }
 
+
 /* About Us Dialog/Popup Functions */
 function addAboutUsButtonHandlers(){
     aboutUsPopup.querySelector("button#aboutUsExit").addEventListener("click", ()=>{ disableAboutUs(); });
@@ -210,6 +318,7 @@ function enableAboutUs(){
 function disableAboutUs(){
     aboutUsPopup.close();
 }
+
 
 /* View Functions */
 function setView(view){
@@ -225,6 +334,7 @@ function setView(view){
 function hideViews(){
     viewNodes.forEach((v)=>{ v.classList.add("hidden"); });
 }
+
 
 /* Aliased Functions */
 function setCards(products){
