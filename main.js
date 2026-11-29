@@ -75,7 +75,7 @@ const Sorts = Object.freeze({
 flushCache(); //! TEST
 // Page Start up
 (()=> {
-    setView(Views.SINGLE_PRODUCT); //! TEST
+    setView(Views.BROWSE); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
     addBrowseHandlers();
@@ -176,8 +176,6 @@ async function fetchProducts() {
                 // Cache products
                 products = data.products;
                 setCache(productsKey, products);
-
-                setViewSingleProduct(2); //! TEST
             })
             .catch( error => {
                 // Error handling
@@ -254,9 +252,6 @@ function addBrowseShelfHandlers(){
         if(clickable.classList.contains("productClickable")){
             // Handle image and title clicks
             if(clickable.nodeName === "P" || clickable.nodeName === "IMG"){
-                // Stop links from going to the page top
-                e.preventDefault();
-
                 /* NOTE: Slightly bad, because we're trusting the user to not change
                 the product id in the html dataset.
                 Technically the user could view products in our database that
