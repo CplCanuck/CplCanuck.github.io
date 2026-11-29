@@ -53,7 +53,7 @@ const Sorts = Object.freeze({
 flushCache(); //! TEST
 // Page Start up
 (()=> {
-    setView(Views.BROWSE); //! TEST
+    setView(Views.SINGLE_PRODUCT); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
     addBrowseHandlers();
@@ -340,7 +340,7 @@ function addBrowseFilterHandler(){
         console.log(filteredProducts); */
 
 
-        
+
         /* Display Filtered Products */
         displayProducts();
     });
@@ -490,7 +490,7 @@ function setBrowseFilterRatings(){
 
         const label = clone.querySelector("label");
         label.setAttribute("for", id);
-        label.textContent = `${i} to ${i + 1}⭐`;
+        label.textContent = `${i} to ${i + 1}★`;
 
         ratingsDropdown.appendChild(clone);
     }
