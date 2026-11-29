@@ -227,12 +227,21 @@ function addBrowseShelfHandlers(){
             if(clickable.nodeName === "P" || clickable.nodeName === "IMG"){
                 // Stop links from going to the page top
                 e.preventDefault();
-                alert(`To Product Page - Product ID: ${clickable.dataset.id}`);
+
+                /* NOTE: Slightly bad, because we're trusting the user to not change
+                the product id in the html dataset.
+                Technically the user could view products in our database that
+                we're choosing not to display by setting the product id,
+                but at the moment, I can't think of a better way of
+                the top of my ol' dome.
+                Same with the add-to-card button. */
+                setViewSingleProduct(clickable.dataset.id);
             }
 
             // Handle add-to-cart button clicks
             if(clickable.nodeName === "BUTTON"){
-                alert(`Add to Cart - Product ID: ${clickable.dataset.id}`);
+                // Adds 1 product to the cart
+                addToCart(clickable.dataset.id, 1);
             }
         }
     });
@@ -440,6 +449,29 @@ function disableAboutUs(){
 
 
 
+/* Singe Product View Functions */
+function setProductDisplay(productId){
+    console.log(`setProductDisplay(${productId})`);
+}
+
+
+
+/* Shopping Cart View Functions */
+function addToCart(productId, quantity){
+    const product = products.find( (p)=>{
+        return p.id === Number(productId);
+    });
+
+    if(product || product.id === 0){
+        alert(`Added ${quantity} of ${product.title} to cart`);
+    } else {
+        console.error(product);
+        console.error(`No product by Product ID "${productId}" was found.`);
+    }
+}
+
+
+
 /* View Functions */
 function setView(view){
     const validViews = Object.values(Views); // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values
@@ -449,6 +481,11 @@ function setView(view){
     } else {
         console.error(`${view} is an invalid view`);
     }
+}
+
+function setViewSingleProduct(productId){
+    setProductDisplay(productId);
+    setView(Views.SINGLE_PRODUCT);
 }
 
 function hideViews(){
