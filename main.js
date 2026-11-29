@@ -39,6 +39,11 @@ const specReturnPolicy = document.querySelector("#specReturnPolicy");
 const productReviewsList = document.querySelector("#productReviewsList");
 const productReviewTemplate = document.querySelector("#productReviewTemplate");
 
+// Get Shopping Cart View nodes from document
+const conditionalShoppingCart = document.querySelector("#conditionalShoppingCart");
+const cartEmptySection = document.querySelector("#cartEmptySection");
+
+
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
 let filteredProducts = [];
@@ -76,7 +81,7 @@ const Sorts = Object.freeze({
 flushCache(); //! TEST
 // Page Start up
 (()=> {
-    setView(Views.BROWSE); //! TEST
+    setView(Views.SHOPPING_CART); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
     addBrowseHandlers();
@@ -711,9 +716,31 @@ function addToCart(productId, quantity){
 }
 
 function refreshShoppingCart(){
-    cart.forEach( (item)=>{
-        
-    });
+    // Check if we have any items in the cart
+    // Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values
+    const hasNonzeroQuantity = Object.values(cart).some( (quantity)=>{ return quantity > 0; });
+    if(hasNonzeroQuantity){
+        // Show Shopping Cart Section
+        conditionalShoppingCart.classList.remove("hidden");
+        cartEmptySection.classList.add("hidden");
+
+        // Populate Shopping Cart
+        for(let property in cart){
+            // Make sure it's a property we assigned
+            // Source: https://stackoverflow.com/questions/8312459/iterate-through-object-properties
+            if(Object.prototype.hasOwnProperty.call(cart, property)){
+                // Make sure there are at least 1 of these items in the cart
+                if(cart[property] >= 1){
+                    console.log(`Product Id: ${property} (${cart[property]})`);
+                }
+            }
+        }
+    } else {
+        // Hide Shopping Cart
+        conditionalShoppingCart.classList.add("hidden");
+        cartEmptySection.classList.remove("hidden");
+    }
+
 }
 
 

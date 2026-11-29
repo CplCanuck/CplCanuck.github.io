@@ -434,7 +434,114 @@
     </section>
 
     <section id="shoppingCartView" class="view flex-1 hidden">
-        <p>Shopping Cart View</p>
+        <div id="shoppingCartContainer" class="w-full max-w-5xl mx-auto p-6 bg-mist-50 text-mist-900 rounded-sm border border-mist-200">
+            <h2 class="text-xl font-bold text-center text-mist-950 mb-6">Shopping Cart</h2>
+
+            <div id="conditionalShoppingCart" class="hidden">
+                <!-- Cart Header -->
+                <div class="grid grid-cols-12 gap-4 items-center pb-2 text-sm font-bold text-mist-900">
+                    <div class="col-span-2 text-center">Items</div>
+                    <div class="col-span-4"></div>
+                    <div class="col-span-2 text-center">Price</div>
+                    <div class="col-span-2 text-center">Quantity</div>
+                    <div class="col-span-2 text-center">Subtotal</div>
+                </div>
+    
+                <!-- Cart -->
+                <div id="cartItemsList" class="space-y-4 mb-10 max-h-96 overflow-y-auto">
+                    <template id="cartItemTemplate">
+                        <div class="cartItem grid grid-cols-12 gap-4 items-center py-2">
+                            <div class="col-span-2 flex items-center gap-3">
+                                <button type="button" class="removeItem w-6 h-5 flex items-center justify-center bg-mist-300 text-mist-900 border border-mist-500 rounded-sm text-sm font-bold leading-none hover:bg-mist-400">-</button>
+                                <div class="w-20 h-24 flex items-center justify-center bg-mist-100 border border-mist-700 text-mist-400 text-xs rounded-sm overflow-hidden">
+                                    <img src="" alt="" class="itemThumbnail w-full h-full object-cover rounded-sm" />
+                                </div>
+                            </div>
+        
+                            <div class="col-span-4 text-sm font-medium text-mist-900">
+                                <span class="itemTitle">Product Title</span>
+                            </div>
+        
+                            <div class="col-span-2 text-center text-sm text-mist-900">
+                                <span class="itemPrice">$80.00</span>
+                            </div>
+        
+                            <div class="col-span-2 text-center text-sm text-mist-900">
+                                <span class="itemQuantity">2</span>
+                            </div>
+        
+                            <div class="col-span-2 text-center text-sm text-mist-900">
+                                <span class="itemSubtotal">$160.00</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+    
+                <div class="grid grid-cols-12 gap-8 items-start">
+                    <!-- Shipping -->
+                    <div class="col-span-4">
+                        <h3 class="text-sm font-bold text-mist-900 mb-3">Shipping</h3>
+
+                        <div class="bg-mist-200 p-4 rounded-sm space-y-4">
+                            <select id="shippingMethod" class="w-full px-3 py-2 bg-mist-50 border border-mist-400 text-mist-600 text-sm rounded-sm">
+                                <option value="standard">Standard</option>
+                                <option value="express">Express</option>
+                                <option value="priority">Priority</option>
+                            </select>
+
+                            <select id="shippingCountry" class="w-full px-3 py-2 bg-mist-50 border border-mist-400 text-mist-600 text-sm rounded-sm">
+                                <option value="canada">Canada</option>
+                                <option value="united-states">United States</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                    </div>
+    
+                    <!-- Summary -->
+                    <div class="col-span-8 col-start-6">
+                        <h3 class="text-sm font-bold text-mist-900 mb-3">Summary</h3>
+
+                        <div class="bg-mist-50 border border-mist-700 rounded-sm px-6 py-5 space-y-4 text-sm text-mist-900">
+                            <div class="flex justify-between items-center">
+                                <span>Merchandise</span>
+                                <span id="summaryMerchandiseValue">$400.00</span>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <span>Shipping</span>
+                                <span id="summaryShippingValue">$40.00</span>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <span>Tax</span>
+                                <span id="summaryTaxValue">$20.00</span>
+                            </div>
+
+                            <div class="flex justify-between items-center pt-2 font-bold text-mist-950">
+                                <span>Total</span>
+                                <span id="summaryTotalValue">$460.00</span>
+                            </div>
+                        </div>
+    
+                        <!-- Checkout -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="checkoutButton" type="button" class="px-8 py-2.5 bg-mist-300 border border-mist-600 text-mist-950 font-bold text-base rounded-sm hover:bg-mist-400">
+                            Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- "Cart Empty" Section -->
+            <div id="cartEmptySection" class="flex">
+                <div class="flex flex-1 items-center justify-center">
+                    <div class="bg-mist-300 rounded-sm p-10 pl-20 pr-20">
+                        <p class="text-xl text-boldtext text-mist-600">Your Cart is Empty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <dialog id="aboutUs" class="m-auto w-full max-w-md rounded-sm bg-mist-50 p-5 shadow-sm backdrop:bg-black/20">
