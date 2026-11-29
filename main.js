@@ -247,6 +247,19 @@ function addBrowseShelfHandlers(){
     });
 }
 
+function addBrowseFilterHandler(){
+    document.querySelector("button#filterButton").addEventListener("click", ()=>{
+        console.log("FilterButton");
+        // Name Filter
+
+        // Category Filter
+
+        // Rating Filter
+
+        // Price Filter
+    });
+}
+
 function sortProducts(type){
     switch(type){
         case Sorts.NO_SORT:
