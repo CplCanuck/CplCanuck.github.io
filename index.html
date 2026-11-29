@@ -135,8 +135,9 @@
                                 <p>V</p>
                             </div>
                         </a>
-                        <div class="accordionDiv hidden mb-3">
-                            <p>test</p>
+                        <div class="accordionDiv mb-3 ml-3">
+                            <input type="checkbox" id="nameCheckbox" name="nameCheckbox">
+                            <input type="text" id="filterName" name="filterName" placeholder="Product Name..." class="bg-mist-50">
                         </div>
                     </div>
                     <div class="accordion">
@@ -148,8 +149,13 @@
                                 <p>V</p>
                             </div>
                         </a>
-                        <div class="accordionDiv hidden mb-3">
-
+                        <div id="filterCategories" class="accordionDiv mb-3 ml-3">
+                            <template id="categoryTemplate">
+                                <div>
+                                    <input type="checkbox" id="" name="" value="">
+                                        <label for="" class="pl-1">Test</label><br>
+                                </div>
+                            </template>
                         </div>
                     </div>
                     <div class="accordion">
@@ -161,8 +167,11 @@
                                 <p>V</p>
                             </div>
                         </a>
-                        <div class="accordionDiv hidden mb-3">
-
+                        <div id="filterRatings" class="accordionDiv mb-3 ml-3">
+                            <template id="ratingTemplate">
+                                <input type="checkbox" id="" name="" value="">
+                                    <label for="" class="pl-1">Test</label><br>
+                            </template>
                         </div>
                     </div>
                     <div class="accordion">
@@ -174,8 +183,25 @@
                                 <p>V</p>
                             </div>
                         </a>
-                        <div class="accordionDiv hidden mb-3">
-
+                        <div class="accordionDiv mb-3 ml-3">
+                            <div class="flex flex-col">
+                                <div>
+                                    <label for="filterPrice">Price:</label>
+                                        <input type="number" id="filterPrice" name="filterPrice" min="0" max="14000" class="bg-mist-50">
+                                </div>
+                                <div>
+                                    <input type="radio" id="priceUnder" name="underOver" value="under">
+                                        <label for="priceUnder">Under</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="priceOver" name="underOver" value="over">
+                                        <label for="priceOver">Over</label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="priceNone" name="underNone" value="none">
+                                        <label for="priceNone">None</label>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

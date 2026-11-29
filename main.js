@@ -18,8 +18,10 @@ const aboutUsPopup = document.querySelector("dialog#aboutUs");
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
 let filteredProducts = [];
+const cart = [];
 const categories = new Set();
 const tags = new Set();
+const ratings = new Set();
 const productsKey = "products"
 
 // Enums(ish)
@@ -75,6 +77,12 @@ function clearShelfError(){
     shelfError.textContent = "";
     shelfError.classList.add("hidden");
 }
+
+// Source: https://stackoverflow.com/questions/1026069/how-do-i-make-the-first-letter-of-a-string-uppercase-in-javascript
+function capitalizeFirstLetter(str) {
+    return String(str).charAt(0).toUpperCase() + String(str).slice(1);
+}
+
 
 
 
@@ -305,15 +313,60 @@ async function initializeProducts(){
         await fetchProducts();
     
     // Generate Product categories and tags
-    if (categories.length === 0 || tags.length === 0)
-        await generateProductMetaData();
+    if (categories.size === 0 || tags.size === 0)
+        generateProductMetaData();
     
     // Display all available products
     filteredProducts = products.copyWithin(); // Keep original
     displayProducts();
+
+    
+    // Initialize Filters
+    setBrowseFilterCategories();
+    setBrowseFilterRatings();
 }
 
-async function generateProductMetaData(){
+function setBrowseFilterCategories(){
+    const categoriesDropdown = document.querySelector("div#filterCategories");
+    const template = document.querySelector("template#categoryTemplate");
+
+    categories.forEach( (c)=>{
+        const id = `category-${c}`;
+        const clone = template.content.cloneNode(true);
+        const input = clone.querySelector("input");
+        input.id = id;
+        input.name = id;
+        input.value = c;
+
+        const label = clone.querySelector("label");
+        label.setAttribute("for", id);
+        label.textContent = capitalizeFirstLetter(c.replace("-", " "));
+
+        categoriesDropdown.appendChild(clone);
+    });
+}
+
+function setBrowseFilterRatings(){
+    const ratingsDropdown = document.querySelector("div#filterRatings");
+    const template = document.querySelector("template#ratingTemplate");
+
+    for(let i=1; i<=5; i++){
+        const id = `rating-${i}`;
+        const clone = template.content.cloneNode(true);
+        const input = clone.querySelector("input");
+        input.id = id;
+        input.name = id;
+        input.value = i;
+
+        const label = clone.querySelector("label");
+        label.setAttribute("for", id);
+        label.textContent = i;
+
+        ratingsDropdown.appendChild(clone);
+    }
+}
+
+function generateProductMetaData(){
     // Generate categories and tags from the product(s) we have
     generateProductCategories();
     generateProductTags();
