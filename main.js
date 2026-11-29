@@ -71,6 +71,7 @@ function clearShelfError(){
 function addHeaderLinks(){
     // I'm fine querying the document in this function, since this should only be called once at on page startup.
     const nav = document.querySelector("nav#headerLinks");
+    const logo = document.querySelector("a#headerLogo");
 
     nav.addEventListener("click", (e)=>{
         const a = e.target;
@@ -92,7 +93,10 @@ function addHeaderLinks(){
                 console.error(`Could not find view to match ${a.id}`);
                 break;
         }
+    });
 
+    logo.addEventListener("click", ()=>{
+        setView(Views.HOME);
     });
 }
 
