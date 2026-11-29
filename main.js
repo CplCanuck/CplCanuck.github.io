@@ -16,6 +16,8 @@ const viewNodes = document.querySelectorAll(".view");
 const aboutUsPopup = document.querySelector("dialog#aboutUs");
 
 // Get Single Product View nodes from document
+/* NOTE: This seems incredibly verbose and a little bit of an eyesore to me,
+but I'm not aware of another way to do it and also only load them once on page-load */
 const breadcrumbProductCategory = document.querySelector("#breadcrumbProductCategory");
 const breadcrumbProductTitle = document.querySelector("#breadcrumbProductTitle");
 const productImage = document.querySelector("#productImage");
@@ -40,10 +42,9 @@ const productReviewTemplate = document.querySelector("#productReviewTemplate");
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
 let filteredProducts = [];
-const cart = [];
+const cart = {};
 const categories = new Set();
 const tags = new Set();
-const ratings = new Set();
 const productsKey = "products"
 
 // Enums(ish)
@@ -319,7 +320,6 @@ function addBrowseFilterHandler(){
         });
 
         if(filterRatings.length !== 0){
-            console.log("Filtering Ratings");
             filteredProducts = filteredProducts.filter( (product)=>{
                 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some
                 return filterRatings.some((minRating) => {
@@ -687,11 +687,33 @@ function addToCart(productId, quantity){
     });
 
     if(product || product.id === 0){
-        alert(`Added ${quantity} of ${product.title} to cart`);
+        if(quantity < 0){
+            console.error(`Tried to Add Negative Amount (${quantity}) to ${product.title} in cart.`);
+        } else {
+            // Initialize
+            if(!cart[product.id] || cart[product.id] < 0)
+                cart[product.id] = 0;
+
+            // Make sure they can't add more than we have in stock
+            if((product.stock - cart[product.id] - quantity) < 0){
+                addToast(`Can't add (${quantity}) "${product.title}" to cart: Amount in cart would exceed our stock (${product.stock}).`);
+                return;
+            }
+
+            cart[product.id] = cart[product.id] + 1; 
+            console.log(`Added ${quantity} of ${product.title} to cart`);
+            console.log(`Total ${product.title}: ${cart[productId]}`);
+        }
     } else {
         console.error(product);
         console.error(`No product by Product ID "${productId}" was found.`);
     }
+}
+
+function refreshShoppingCart(){
+    cart.forEach( (item)=>{
+        
+    });
 }
 
 
@@ -702,6 +724,10 @@ function setView(view){
     if(validViews.includes(view)){
         hideViews();
         document.querySelector(`#${view}`).classList.remove("hidden");
+
+        // If it's the cart view, refresh the shopping cart
+        if(view === Views.SHOPPING_CART)
+            refreshShoppingCart();
     } else {
         console.error(`${view} is an invalid view`);
     }
