@@ -181,6 +181,7 @@ function addBrowseHandlers(){
     addBrowseClearFilterHandler();
     addBrowseAccordionHandlers();
     addBrowseShelfHandlers();
+    addBrowseFilterHandler();
 }
 
 function addBrowseAccordionHandlers(){
@@ -249,14 +250,99 @@ function addBrowseShelfHandlers(){
 
 function addBrowseFilterHandler(){
     document.querySelector("button#filterButton").addEventListener("click", ()=>{
-        console.log("FilterButton");
-        // Name Filter
+        // Reset Filter
+        filteredProducts = products.copyWithin();
 
-        // Category Filter
+        /* Name Filter */
+        if(document.querySelector("#nameCheckbox").checked){
+            const searchText = document.querySelector("#filterName").value;
 
-        // Rating Filter
+            // Filter to products with titles containing the search string
+            filteredProducts = filteredProducts.filter( (p)=>{
+                return p.title.toLowerCase().includes(searchText.toLowerCase());
+            });
+        }
+        /* console.log("-=-=-=-=-=-");
+        console.log("After Name:");
+        console.log(filteredProducts); */
 
-        // Price Filter
+
+
+        /* Category Filter */
+        const filterCategories = [];
+        document.querySelectorAll("#filterCategories input").forEach( (input)=>{
+            if(input.checked){
+                filterCategories.push(input.value);
+            }
+        });
+
+        if(filterCategories.length !== 0){
+            filteredProducts = filteredProducts.filter( (product)=>{
+                // Assuming only one category per product
+                return filterCategories.find( (p)=>{ return p == product.category; });
+            });
+        }
+        /* console.log("After Category");
+        console.log(filteredProducts); */
+
+
+
+        /* Rating Filter */
+        const filterRatings = [];
+        document.querySelectorAll("#filterRatings input").forEach( (input)=>{
+            if(input.checked){
+                filterRatings.push(Number(input.value));
+            }
+        });
+
+        if(filterRatings.length !== 0){
+            console.log("Filtering Ratings");
+            filteredProducts = filteredProducts.filter( (product)=>{
+                // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some
+                return filterRatings.some((minRating) => {
+                    const maxRating = minRating + 1;
+                    return product.rating >= minRating && product.rating < maxRating;
+                });
+            });
+        }
+        /* console.log("After Ratings");
+        console.log(filteredProducts); */
+
+
+        
+        /* Price Filter */
+        // Source: https://stackoverflow.com/questions/45121155/getting-the-value-of-a-checked-radio-button-using-javascript
+        const filterPriceChoice = document.querySelector('input[name="underOver"]:checked').value;
+        const filterPrice = Number(document.querySelector("#filterPrice").value);
+        // Make sure filterPrice is a valid number
+        // filterPrice could be negative, but we don't really care.
+        if(typeof filterPrice && filterPrice != NaN){
+            switch(filterPriceChoice){
+                case "none":
+                    // Don't sort by price
+                    break;
+                case "under":
+                    filteredProducts = filteredProducts.filter( (p)=>{
+                        return p.price < filterPrice;
+                    });
+                    break;
+                case "over":
+                    filteredProducts = filteredProducts.filter( (p)=>{
+                        return p.price > filterPrice;
+                    });
+                    break;
+                default:
+                    console.error(`Unknown Price Sort: ${filterPriceChoice}`);
+                    break;
+            }
+        }
+        /* console.log("After Price");
+        console.log(filteredProducts); */
+
+
+        
+        /* Display Filtered Products */
+        displayProducts();
     });
 }
 
@@ -394,7 +480,7 @@ function setBrowseFilterRatings(){
     const ratingsDropdown = document.querySelector("div#filterRatings");
     const template = document.querySelector("template#ratingTemplate");
 
-    for(let i=1; i<=5; i++){
+    for(let i=0; i < 5; i++){
         const id = `rating-${i}`;
         const clone = template.content.cloneNode(true);
         const input = clone.querySelector("input");
@@ -404,7 +490,7 @@ function setBrowseFilterRatings(){
 
         const label = clone.querySelector("label");
         label.setAttribute("for", id);
-        label.textContent = `${i}⭐ & up`;
+        label.textContent = `${i} to ${i + 1}⭐`;
 
         ratingsDropdown.appendChild(clone);
     }
