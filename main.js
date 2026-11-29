@@ -15,6 +15,28 @@ const shelfError = document.querySelector("div#shelfErrorDisplay p");
 const viewNodes = document.querySelectorAll(".view");
 const aboutUsPopup = document.querySelector("dialog#aboutUs");
 
+// Get Single Product View nodes from document
+const breadcrumbProductCategory = document.querySelector("#breadcrumbProductCategory");
+const breadcrumbProductTitle = document.querySelector("#breadcrumbProductTitle");
+const productImage = document.querySelector("#productImage");
+const productTitle = document.querySelector("#productTitle");
+const productPrice = document.querySelector("#productPrice");
+const productSku = document.querySelector("#productSku");
+const productRatingStars = document.querySelector("#productRatingStars");
+const productTags = document.querySelector("#productTags");
+const productTagTemplate = document.querySelector("#productTagTemplate");
+const productAvailability = document.querySelector("#productAvailability");
+const productDescription = document.querySelector("#productDescription");
+const specWeight = document.querySelector("#specWeight");
+const specDimensionsWidth = document.querySelector("#specDimensionsWidth");
+const specDimensionsHeight = document.querySelector("#specDimensionsHeight");
+const specDimensionsDepth = document.querySelector("#specDimensionsDepth");
+const specWarranty = document.querySelector("#specWarranty");
+const specShipping = document.querySelector("#specShipping");
+const specReturnPolicy = document.querySelector("#specReturnPolicy");
+const productReviewsList = document.querySelector("#productReviewsList");
+const productReviewTemplate = document.querySelector("#productReviewTemplate");
+
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
 let filteredProducts = [];
@@ -84,6 +106,9 @@ function capitalizeFirstLetter(str) {
     return String(str).charAt(0).toUpperCase() + String(str).slice(1);
 }
 
+function addToast(text){
+    console.log(`Toast: ${text}`);
+}
 
 
 
@@ -151,6 +176,8 @@ async function fetchProducts() {
                 // Cache products
                 products = data.products;
                 setCache(productsKey, products);
+
+                setViewSingleProduct(2); //! TEST
             })
             .catch( error => {
                 // Error handling
@@ -571,9 +598,89 @@ function addSpTabHandlers(){
     });
 }
 
-function setProductDisplay(productId){
-    const text = document.querySelector("#singleProductView p");
-    text.textContent = `Single Product View - Displaying Product of ID: ${productId}`;
+// Do not use directly - Use setViewSingleProduct()
+function setProductDisplay(product){
+    const p = product;
+    // Set Breadcrumbs
+    breadcrumbProductCategory.textContent = capitalizeFirstLetter(product.category.replace("-", " "));
+    breadcrumbProductTitle.textContent = capitalizeFirstLetter(product.title);
+
+    // Product Image
+    if(product.images[0]){
+        productImage.src = product.images[0];
+    } else {
+        productImage.src = "./images/defaultThumbnail.webp";
+    }
+    productImage.alt = product.title;
+
+
+    /* Product Details */
+    productTitle.textContent = product.title;
+    productPrice.textContent = `$${product.price}`;
+    productSku.textContent = product.sku;
+
+    if(product.rating <= 1){
+        productRatingStars.textContent = "★☆☆☆☆";
+    } else if (product.rating <= 2){
+        productRatingStars.textContent = "★★☆☆☆";
+    } else if (product.rating <= 3){
+        productRatingStars.textContent = "★★★☆☆";
+    } else if (product.rating <= 4){
+        productRatingStars.textContent = "★★★★☆";
+    } else {
+        productRatingStars.textContent = "★★★★★";
+    }
+
+    productTags.replaceChildren();
+    product.tags.forEach( (tag)=>{
+        const clone = productTagTemplate.content.cloneNode(true);
+        clone.querySelector("span").textContent = tag;
+
+        productTags.appendChild(clone);
+    });
+
+    productAvailability.textContent = product.availabilityStatus;
+    productDescription.textContent = product.description;
+
+
+    /* Specifications */
+    specWeight.textContent = product.weight;
+    specDimensionsWidth.textContent = product.dimensions.width;
+    specDimensionsHeight.textContent = product.dimensions.height;
+    specDimensionsDepth.textContent = product.dimensions.depth;
+    specWarranty.textContent = product.warrantyInformation;
+    specShipping.textContent = product.shippingInformation;
+    specReturnPolicy.textContent = product.returnPolicy;
+
+
+    /* Reviews */
+    productReviewsList.replaceChildren();
+
+    product.reviews.forEach( (review)=>{
+        const clone = productReviewTemplate.content.cloneNode(true);
+        clone.querySelector(".reviewerName").textContent = review.reviewerName;
+
+        // Source: https://stackoverflow.com/questions/63403123/js-formatting-iso-date-string-to-custom-format
+        const formattedDate = new Intl.DateTimeFormat("en-CA", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            second: "2-digit",
+            timeZone: "UTC"
+            }).format(new Date(review.date));
+        clone.querySelector(".reviewDate").textContent = formattedDate;
+
+        let stars = "";
+        for(let i=0; i<review.rating; i++)
+            stars += "★";
+        clone.querySelector(".reviewStars").textContent = stars;
+        
+        clone.querySelector(".reviewComment").textContent = review.comment;
+
+        productReviewsList.appendChild(clone);
+    });
 }
 
 
@@ -606,8 +713,18 @@ function setView(view){
 }
 
 function setViewSingleProduct(productId){
-    setProductDisplay(productId);
-    setView(Views.SINGLE_PRODUCT);
+    // early exit if we don't have any products
+    if(products.length === 0)
+        return;
+
+    // Make sure the product id exists
+    const product = products.find((p) => p.id === Number(productId));
+    if(product){
+        setProductDisplay(product);
+        setView(Views.SINGLE_PRODUCT);
+    } else {
+        addToast(`Can't find Product ID "${productId}" in products`);
+    }
 }
 
 function hideViews(){

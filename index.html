@@ -306,7 +306,7 @@
                 <!-- Product Image -->
                 <div class="flex aspect-square items-center justify-center overflow-hidden rounded-sm border border-mist-200 bg-mist-100 p-3">
                     <img
-                        id="product-image"
+                        id="productImage"
                         src="./images/defaultThumbnail.webp"
                         alt=""
                         class="h-full w-full rounded-sm object-cover"
@@ -316,33 +316,33 @@
                 <!-- Product Details -->
                 <div class="flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
-                        <h1 id="product-title" class="text-2xl font-bold tracking-tight text-mist-950">Foo</h1>
+                        <h1 id="productTitle" class="text-2xl font-bold tracking-tight text-mist-950">Foo</h1>
 
-                        <p id="product-price" class="text-xl font-semibold text-mist-800">$pr.ice</p>
+                        <p id="productPrice" class="text-xl font-semibold text-mist-800">$pr.ice</p>
 
                         <div class="flex flex-wrap items-center gap-3 text-sm text-mist-600">
-                            <span>SKU: <strong id="product-sku" class="font-medium text-mist-800">BEA-ESS-ESS-001</strong></span>
-                            <span class="text-mist-300">•</span>
+                            <span>SKU: <strong id="productSku" class="font-medium text-mist-800">product-sku</strong></span>
+                            <span class="text-mist-300">|</span>
                             <div class="flex items-center gap-1">
-                                <span id="product-rating-stars" class="text-amber-500">★★★☆☆</span>
+                                <span id="productRatingStars" class="text-amber-500">star rating</span>
                             </div>
                         </div>
 
-                        <div id="product-tags" class="flex flex-wrap gap-2 pt-1">
+                        <div id="productTags" class="flex flex-wrap gap-2 pt-1">
                             <span class="text-mist-950">Tags:</span>
-                            <template id="product-tag-template">
+                            <template id="productTagTemplate">
                                 <span class="rounded-md border border-mist-300 bg-mist-100 px-2.5 py-0.5 text-xs font-medium text-mist-700"></span>
                             </template>
                         </div>
 
                         <div class="flex items-center space-x-1 text-sm font-medium">
                             <span class="text-mist-950">Availability:</span>
-                            <span id="product-availability" class="text-mist-500"></span>
+                            <span id="productAvailability" class="text-mist-500"></span>
                         </div>
 
                         <div>
                             <span class="font-medium text-mist-950">Description:</span>
-                            <p id="product-description" class="text-sm leading-relaxed text-mist-700">Lorem Ipsum</p>
+                            <p id="productDescription" class="text-sm leading-relaxed text-mist-700">Lorem Ipsum</p>
                         </div>
                     </div>
 
@@ -393,44 +393,36 @@
                 <div class="space-y-6 rounded-b-xl border border-t-0 border-mist-300 bg-white p-6">
                     <section id="specifications" class="space-y-2 text-sm text-mist-700">
                         <h2 class="text-base font-semibold text-mist-950 underline underline-offset-1">Specifications</h2>
-                        <p><span class="font-medium text-mist-900">Weight: </span> <span id="spec-weight">99.99</span> kg</p>
+                        <p><span class="font-medium text-mist-900">Weight: </span> <span id="specWeight">99.99</span> kg</p>
                         <p><span class="font-medium text-mist-900">Dimensions: </span>
-                            <span id="spec-dimensions-width">99.99</span>
-                             x <span id="spec-dimensions-height">99.99</span>
-                             x <span id="spec-dimensions-depth">99.99</span>
+                            <span id="specDimensionsWidth">99.99</span>
+                             x <span id="specDimensionsHeight">99.99</span>
+                             x <span id="specDimensionsDepth">99.99</span>
                              cm
                         </p>
-                        <p><span class="font-medium text-mist-900">Warranty: </span> <span id="spec-warranty">foo</span></p>
-                        <p><span class="font-medium text-mist-900">Shipping: </span> <span id="spec-shipping">foo</span></p>
-                        <p><span class="font-medium text-mist-900">Return Policy: </span> <span id="spec-return-policy">foo</span></p>
+                        <p><span class="font-medium text-mist-900">Warranty: </span> <span id="specWarranty">foo</span></p>
+                        <p><span class="font-medium text-mist-900">Shipping: </span> <span id="specShipping">foo</span></p>
+                        <p><span class="font-medium text-mist-900">Return Policy: </span> <span id="specReturnPolicy">foo</span></p>
                     </section>
 
                     <section id="reviews" class="space-y-4 text-sm text-mist-700 hidden">
                         <h2 class="text-base font-semibold text-mist-950 underline underline-offset-1">Reviews</h2>
                         
-                        <div class="flex h-50 overflow-y-auto space-y-4">
-                            <div id="product-reviews-list" class="flex flex-start flex-1 bg-mist-100 rounded-sm p-1 space-y-2">
-                                <template>
+                        <div class="flex h-64 overflow-y-auto space-y-4">
+                            <div id="productReviewsList" class="flex flex-start flex-col p-1 space-y-2">
+                                <template id="productReviewTemplate">
                                     <div class="review-card max-w-lg rounded-sm border border-mist-200 bg-mist-50 p-6 text-mist-900">
-                                        <div class="review-header flex items-start justify-between gap-4">
-                                            <h3 class="reviewer-name text-base font-semibold text-mist-950">
-                                                Eleanor Collins
-                                            </h3>
+                                        <div class="flex items-start justify-between gap-4">
+                                            <h3 class="reviewerName text-base font-semibold text-mist-950"></h3>
         
-                                            <p class="review-date shrink-0 text-xs text-mist-500">
-                                                2025-04-30T09:41:02.053Z
-                                            </p>
+                                            <p class="reviewDate shrink-0 text-xs text-mist-500"></p>
                                         </div>
         
-                                        <div class="review-rating-row mt-3 flex items-center gap-2">
-                                            <div class="review-stars flex items-center gap-0.5 text-mist-800">
-                                                ★★★
-                                            </div>
+                                        <div class="mt-3 flex items-center gap-2">
+                                            <div class="reviewStars flex items-center gap-0.5 text-mist-800"></div>
                                         </div>
         
-                                        <p class="review-comment mt-4 rounded-lg bg-mist-100 px-4 py-3 text-sm leading-relaxed text-mist-800">
-                                            Would not recommend!
-                                        </p>
+                                        <p class="reviewComment mt-4 rounded-lg bg-mist-100 px-4 py-3 text-sm leading-relaxed text-mist-800"></p>
                                     </div>
                                 </template>
                             </div>
