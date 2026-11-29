@@ -451,7 +451,8 @@ function disableAboutUs(){
 
 /* Singe Product View Functions */
 function setProductDisplay(productId){
-    console.log(`setProductDisplay(${productId})`);
+    const text = document.querySelector("#singleProductView p");
+    text.textContent = `Single Product View - Displaying Product of ID: ${productId}`;
 }
 
 
