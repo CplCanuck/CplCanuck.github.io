@@ -54,7 +54,7 @@ flushCache(); //! TEST
     setView(Views.BROWSE); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
-    addBrowseSortHandler();
+    addBrowseHandlers();
     initializeProducts();
 })();
 
@@ -75,6 +75,7 @@ function clearShelfError(){
     shelfError.textContent = "";
     shelfError.classList.add("hidden");
 }
+
 
 
 /* Header Functions */
@@ -114,6 +115,7 @@ function addHeaderLinks(){
         setView(Views.SHOPPING_CART);
     });
 }
+
 
 
 /* Browse View Functions */
@@ -166,9 +168,43 @@ async function fetchProducts() {
     }
 }
 
+function addBrowseHandlers(){
+    addBrowseSortHandler();
+    addBrowseClearFilterHandler();
+    addBrowseAccordionHandlers();
+}
+
+function addBrowseAccordionHandlers(){
+    const accordions = document.querySelectorAll("div.accordion");
+
+    accordions.forEach((a) => {
+        const trigger = a.querySelector(".accordionLink");
+        const panel = a.querySelector(".accordionDiv");
+
+        // Make sure we have both items
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener("click", (e) => {
+            /* Our hrefs are "#", so that we get our mouse icon to change on hover,
+            but we don't necessarily want to go to the top of the page,
+            so stop that with preventDefault() */
+            e.preventDefault();
+            panel.classList.toggle("hidden");
+        });
+    });
+}
+
 function addBrowseSortHandler(){
     document.querySelector("select#productSort").addEventListener("change", (e)=>{
         sortProducts(e.target.value);
+    });
+}
+
+function addBrowseClearFilterHandler(){
+    document.querySelector("button#clearFilterButton").addEventListener("click", ()=>{
+        const sortSelect = document.querySelector("select#productSort");
+        filteredProducts = products.copyWithin();
+        sortProducts(sortSelect.value);
     });
 }
 
@@ -178,7 +214,7 @@ function sortProducts(type){
             // Do nothing!
             break;
         case Sorts.ALPHABETICAL:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.title < b.title){
                     return -1;
                 } else if (a.title > b.title) {
@@ -189,7 +225,7 @@ function sortProducts(type){
             });
             break;
         case Sorts.ALPHABETICAL_REVERSE:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.title < b.title){
                     return 1;
                 } else if (a.title > b.title) {
@@ -200,7 +236,7 @@ function sortProducts(type){
             });
             break;
         case Sorts.PRICE:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.price < b.price){
                     return -1;
                 } else if (a.price > b.price) {
@@ -211,7 +247,7 @@ function sortProducts(type){
             });
             break;
         case Sorts.PRICE_REVERSE:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.price < b.price){
                     return 1;
                 } else if (a.price > b.price) {
@@ -222,7 +258,7 @@ function sortProducts(type){
             });
             break;
         case Sorts.CATEGORY:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.category < b.category){
                     return -1;
                 } else if (a.category > b.category) {
@@ -233,7 +269,7 @@ function sortProducts(type){
             });
             break;
         case Sorts.CATEGORY_REVERSE:
-            filteredProducts = filteredProducts.slice().sort( (a, b)=>{
+            filteredProducts.sort( (a, b)=>{
                 if(a.category < b.category){
                     return 1;
                 } else if (a.category > b.category) {
@@ -273,7 +309,7 @@ async function initializeProducts(){
         await generateProductMetaData();
     
     // Display all available products
-    filteredProducts = products.slice(); // Make a copy
+    filteredProducts = products.copyWithin(); // Keep original
     displayProducts();
 }
 
@@ -312,6 +348,7 @@ function generateProductTags(){
 }
 
 
+
 /* About Us Dialog/Popup Functions */
 function addAboutUsButtonHandlers(){
     aboutUsPopup.querySelector("button#aboutUsExit").addEventListener("click", ()=>{ disableAboutUs(); });
@@ -325,6 +362,7 @@ function enableAboutUs(){
 function disableAboutUs(){
     aboutUsPopup.close();
 }
+
 
 
 /* View Functions */
@@ -341,6 +379,7 @@ function setView(view){
 function hideViews(){
     viewNodes.forEach((v)=>{ v.classList.add("hidden"); });
 }
+
 
 
 /* Aliased Functions */

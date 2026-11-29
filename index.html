@@ -126,45 +126,76 @@
                         Filter
                     </h2>
                     <hr class="mb-2 border-mist-50 border">
-                    <button id="clearFilterButton" class="bg-mist-100 rounded-sm transition-colors hover:bg-mist-400/70 hover:text-mist-900">
-                        Clear Filter
-                    </button>
-                    <div>
-                        <div class="flex justify-between">
-                            <h3 class="font-bold text-mist-950">
-                                Name
-                            </h3>
-                            <a>V</a>
+                    <div class="accordion">
+                        <a class="accordionLink" href="#">
+                            <div class="flex justify-between p-1 rounded-sm hover:bg-mist-400">
+                                <h3 class="font-bold text-mist-950">
+                                    Name
+                                </h3>
+                                <p>V</p>
+                            </div>
+                        </a>
+                        <div class="accordionDiv hidden mb-3">
+                            <p>test</p>
                         </div>
                     </div>
-                    <div>
-                        <div class="flex justify-between">
-                            <h3 class="font-bold text-mist-950">
-                                Category
-                            </h3>
-                            <a>V</a>
+                    <div class="accordion">
+                        <a class="accordionLink" href="#">
+                            <div class="flex justify-between p-1 rounded-sm hover:bg-mist-400">
+                                <h3 class="font-bold text-mist-950">
+                                    Category
+                                </h3>
+                                <p>V</p>
+                            </div>
+                        </a>
+                        <div class="accordionDiv hidden mb-3">
+
                         </div>
                     </div>
-                    <div>
-                        <div class="flex justify-between">
-                            <h3 class="font-bold text-mist-950">
-                                Rating
-                            </h3>
-                            <a>V</a>
+                    <div class="accordion">
+                        <a class="accordionLink" href="#">
+                            <div class="flex justify-between p-1 rounded-sm hover:bg-mist-400">
+                                <h3 class="font-bold text-mist-950">
+                                    Rating
+                                </h3>
+                                <p>V</p>
+                            </div>
+                        </a>
+                        <div class="accordionDiv hidden mb-3">
+
                         </div>
                     </div>
-                    <div>
-                        <div class="flex justify-between">
-                            <h3 class="font-bold text-mist-950">
-                                Price
-                            </h3>
-                            <a>V</a>
+                    <div class="accordion">
+                        <a class="accordionLink" href="#">
+                            <div class="flex justify-between p-1 rounded-sm hover:bg-mist-400">
+                                <h3 class="font-bold text-mist-950">
+                                    Price
+                                </h3>
+                                <p>V</p>
+                            </div>
+                        </a>
+                        <div class="accordionDiv hidden mb-3">
+
                         </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <button id="filterButton" class="flex-1 bg-mist-100 rounded-sm transition-colors hover:bg-mist-400/70 hover:text-mist-900">
+                            Filter
+                        </button>
                     </div>
                 </aside>
     
                 <div class="bg-mist-300 p-4 m-2 rounded-md flex-1">
-                    <div class="flex justify-end">
+                    <div class="flex justify-between">
+                        <div class="flex space-x-1 m-1">
+                            <p class="font-bold text-mist-950">
+                                Result:
+                            </p>
+                            <button id="clearFilterButton" class="pl-2 pr-2 bg-mist-100 rounded-sm transition-colors hover:bg-mist-400/70 hover:text-mist-900">
+                                Clear All
+                            </button>
+                        </div>
                         <div class="flex space-x-1 m-1">
                             <p class="font-bold text-mist-950">
                                 Sort

@@ -303,6 +303,9 @@
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
   }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
   }
@@ -533,6 +536,11 @@
     --tw-space-x-reverse: 0;
     margin-inline-start: calc(var(--spacing) * var(--tw-space-x-reverse));
     margin-inline-end: calc(var(--spacing) * calc(1 - var(--tw-space-x-reverse)));
+  }
+  :where(.space-x-2 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse)));
   }
   :where(.space-x-3 > :not(:last-child)) {
     --tw-space-x-reverse: 0;
@@ -1129,6 +1137,9 @@
       .hover\:bg-mist-200\/70:hover {
         background-color: color-mix(in oklab, var(--color-mist-200) 70%, transparent);
       }
+    }
+    .hover\:bg-mist-400:hover {
+      background-color: var(--color-mist-400);
     }
     .hover\:bg-mist-400\/70:hover {
       background-color: color-mix(in srgb, oklch(72.3% 0.014 214.4) 70%, transparent);
