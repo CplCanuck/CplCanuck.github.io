@@ -32,6 +32,7 @@ const Views = Object.freeze({
 });
 
 const Sorts = Object.freeze({
+    NO_SORT: "no-sort",
     ALPHABETICAL: "alphabetical",
     ALPHABETICAL_REVERSE: "alphabetical-reverse",
     PRICE: "price",
@@ -81,6 +82,7 @@ function addHeaderLinks(){
     // I'm fine querying the document in this function, since this should only be called once at on page startup.
     const nav = document.querySelector("nav#headerLinks");
     const logo = document.querySelector("a#headerLogo");
+    const cart = document.querySelector("a#headerCart");
 
     nav.addEventListener("click", (e)=>{
         const a = e.target;
@@ -106,6 +108,10 @@ function addHeaderLinks(){
 
     logo.addEventListener("click", ()=>{
         setView(Views.HOME);
+    });
+
+    cart.addEventListener("click", ()=>{
+        setView(Views.SHOPPING_CART);
     });
 }
 
@@ -134,8 +140,6 @@ async function fetchProducts() {
                 // Cache products
                 products = data.products;
                 setCache(productsKey, products);
-
-                console.log(products); //! TEST
             })
             .catch( error => {
                 // Error handling
@@ -170,6 +174,9 @@ function addBrowseSortHandler(){
 
 function sortProducts(type){
     switch(type){
+        case Sorts.NO_SORT:
+            // Do nothing!
+            break;
         case Sorts.ALPHABETICAL:
             filteredProducts = filteredProducts.slice().sort( (a, b)=>{
                 if(a.title < b.title){

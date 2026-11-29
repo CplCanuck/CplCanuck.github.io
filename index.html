@@ -32,7 +32,7 @@
         </nav>
 
         <div class="flex items-center gap-2">
-            <a href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
+            <a id="headerCart" href="#" class="text-mist-300 hover:text-mist-100 hover:underline underline-offset-4 transition-colors">
                 Cart
             </a>
             <div class="bg-mist-600 text-mist-50 font-bold text-xs min-w-6 h-6 px-2 flex items-center justify-center rounded-full shadow-sm border border-mist-400/30">
@@ -126,22 +126,59 @@
                         Filter
                     </h2>
                     <hr class="mb-2 border-mist-50 border">
-                    <p>test</p>
-                    <p>test</p>
-                    <p>test</p>
+                    <button id="clearFilterButton" class="bg-mist-100 rounded-sm transition-colors hover:bg-mist-400/70 hover:text-mist-900">
+                        Clear Filter
+                    </button>
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-mist-950">
+                                Name
+                            </h3>
+                            <a>V</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-mist-950">
+                                Category
+                            </h3>
+                            <a>V</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-mist-950">
+                                Rating
+                            </h3>
+                            <a>V</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-mist-950">
+                                Price
+                            </h3>
+                            <a>V</a>
+                        </div>
+                    </div>
                 </aside>
     
                 <div class="bg-mist-300 p-4 m-2 rounded-md flex-1">
-                    <div class="flex space-x-1 m-1">
-                        <p>Sort</p>
-                        <select id="productSort" class="bg-mist-100 rounded-sm">
-                            <option value="alphabetical">Product name (A-Z)</option>
-                            <option value="alphabetical-reverse">Product name (Z-A)</option>
-                            <option value="price">Price (Low-High)</option>
-                            <option value="price-reverse">Price (High-Low)</option>
-                            <option value="category">Category (A-Z)</option>
-                            <option value="category-reverse">Category (Z-A)</option>
-                        </select>
+                    <div class="flex justify-end">
+                        <div class="flex space-x-1 m-1">
+                            <p class="font-bold text-mist-950">
+                                Sort
+                            </p>
+                            <select id="productSort" class="bg-mist-100 rounded-sm">
+                                <option value="no-sort">-</option>
+                                <option value="alphabetical">Product name (A-Z)</option>
+                                <option value="alphabetical-reverse">Product name (Z-A)</option>
+                                <option value="price">Price (Low-High)</option>
+                                <option value="price-reverse">Price (High-Low)</option>
+                                <option value="category">Category (A-Z)</option>
+                                <option value="category-reverse">Category (Z-A)</option>
+                            </select>
+                        </div>
                     </div>
 
                     <hr class="mb-2 border-mist-50 border">
@@ -201,7 +238,7 @@
     <dialog id="aboutUs" class="m-auto w-full max-w-md rounded-sm bg-mist-50 p-5 shadow-sm backdrop:bg-black/20">
         <div class="flex items-center justify-between border-b border-mist-200 pb-4">
             <h1 class="text-xl font-bold text-mist-900">About Us</h1>
-            <button id="aboutUsExit" class="flex h-8 w-8 items-center justify-center rounded-lg bg-mist-200 text-mist-500 transition-colors hover:bg-mist-400/70 hover:text-mist-900 focus:outline-none focus:ring-2 focus:ring-mist-400">
+            <button id="aboutUsExit" class="flex h-8 w-8 items-center justify-center rounded-lg bg-mist-200 text-mist-500 transition-colors hover:bg-mist-400/70 hover:text-mist-900">
                 X
             </button>
         </div>
@@ -230,7 +267,7 @@
             </div>
         </div>
         <div class="mt-6 flex justify-end border-t border-mist-200 pt-4">
-            <button id="aboutUsClose" class="rounded-lg bg-mist-800 px-4 py-2 text-sm font-medium text-mist-50 shadow-xs transition-colors hover:bg-mist-700 focus:outline-none focus:ring-2 focus:ring-mist-500 focus:ring-offset-2 focus:ring-offset-mist-50">
+            <button id="aboutUsClose" class="rounded-lg bg-mist-800 px-4 py-2 text-sm font-medium text-mist-50 shadow-xs transition-colors hover:bg-mist-700">
                 Close
             </button>
         </div>
