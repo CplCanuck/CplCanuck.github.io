@@ -90,7 +90,7 @@
                     </div>
                 </li>
 
-                <template id="productCard">
+                <template id="featuredCard">
                     <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
                         <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
                         <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
@@ -246,19 +246,25 @@
 
                     <ul id="productShelf" class="flex flex-wrap gap-6 justify-center">
                         <template id="productCard">
-                            <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
-                                <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
-                                <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
-                                    <div class="flex flex-col grow mr-1">
-                                        <p class="cardTitle font-semibold tracking-tight">Title</p>
-                                        <hr>
-                                        <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
+                            <div>
+                                <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
+                                    <img src="" alt="" class="productClickable bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
+                                    <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
+                                        <div class="flex flex-col grow mr-1">
+                                            <a href="#"><p class="productClickable cardTitle font-semibold tracking-tight">
+                                                Title
+                                            </p></a>
+                                            <hr>
+                                            <p class="cardPrice font-medium text-mist-600 text-sm">
+                                                $pri.ce
+                                            </p>
+                                        </div>
+                                        <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
+                                            +
+                                        </button>
                                     </div>
-                                    <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
-                                        +
-                                    </button>
-                                </div>
-                            </li>
+                                </li>
+                            </div>
                         </template>
                         <template id="loadingCard">
                             <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md animate-pulse">

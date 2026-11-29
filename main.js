@@ -360,7 +360,7 @@ function setBrowseFilterRatings(){
 
         const label = clone.querySelector("label");
         label.setAttribute("for", id);
-        label.textContent = i;
+        label.textContent = `${i}⭐ & up`;
 
         ratingsDropdown.appendChild(clone);
     }

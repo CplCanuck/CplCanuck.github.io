@@ -39,27 +39,29 @@ function clearCardShelf(target){
 
 
 function createCard(product, template){
+    const clone = template.content.cloneNode(true);
+    
     // li tag
-    const li = template.content.cloneNode(true);
+    const li = clone.querySelector("li");
+    li.addEventListener("click", (e)=>{ onProductClick(e, product); });
 
     // img tag
-    const img = li.querySelector("img");
+    const img = clone.querySelector("img");
     img.src = product.thumbnail;
     img.title = product.title;
     img.alt = product.title;
-    img.addEventListener("click", (e)=>{ onImgClick(product); });
 
     // p tag - title
-    li.querySelector("p.cardTitle").textContent = product.title;
+    clone.querySelector("p.cardTitle").textContent = product.title;
 
     // p tag - price
-    li.querySelector("p.cardPrice").textContent = "$" + product.price;
+    clone.querySelector("p.cardPrice").textContent = "$" + product.price;
 
     // button tag
-    const btn = li.querySelector("button");
+    const btn = clone.querySelector("button");
     btn.addEventListener("click", (e)=>{ onButtonClick(product); });
 
-    return li;
+    return clone;
 }
 
 
@@ -70,6 +72,13 @@ function onButtonClick(product){
 
 
 
-function onImgClick(product){
-    alert(`Product ID: ${product.id}`);
+function onProductClick(event, product){
+    const clickable = event.target;
+    if(clickable.classList.contains("productClickable")){
+        // Stop links from going to the page top
+        if(clickable.nodeName === "P" || clickable.nodeName === "A"){
+            event.preventDefault();
+        }
+        alert(`Product ID: ${product.id}`);
+    }
 }
