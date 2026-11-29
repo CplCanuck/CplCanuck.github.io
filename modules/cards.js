@@ -43,42 +43,27 @@ function createCard(product, template){
     
     // li tag
     const li = clone.querySelector("li");
-    li.addEventListener("click", (e)=>{ onProductClick(e, product); });
+    //li.addEventListener("click", (e)=>{ onProductClick(e, product); });
 
     // img tag
     const img = clone.querySelector("img");
     img.src = product.thumbnail;
     img.title = product.title;
     img.alt = product.title;
+    img.dataset.id = product.id
 
     // p tag - title
-    clone.querySelector("p.cardTitle").textContent = product.title;
+    const title = clone.querySelector("p.cardTitle");
+    title.textContent = product.title;
+    title.dataset.id = product.id;
+
 
     // p tag - price
     clone.querySelector("p.cardPrice").textContent = "$" + product.price;
 
     // button tag
     const btn = clone.querySelector("button");
-    btn.addEventListener("click", (e)=>{ onButtonClick(product); });
+    btn.dataset.id = product.id
 
     return clone;
-}
-
-
-
-function onButtonClick(product){
-    alert(`Product ID: ${product.id} - Title: ${product.title}`);
-}
-
-
-
-function onProductClick(event, product){
-    const clickable = event.target;
-    if(clickable.classList.contains("productClickable")){
-        // Stop links from going to the page top
-        if(clickable.nodeName === "P" || clickable.nodeName === "A"){
-            event.preventDefault();
-        }
-        alert(`Product ID: ${product.id}`);
-    }
 }

@@ -180,6 +180,7 @@ function addBrowseHandlers(){
     addBrowseSortHandler();
     addBrowseClearFilterHandler();
     addBrowseAccordionHandlers();
+    addBrowseShelfHandlers();
 }
 
 function addBrowseAccordionHandlers(){
@@ -213,6 +214,27 @@ function addBrowseClearFilterHandler(){
         const sortSelect = document.querySelector("select#productSort");
         filteredProducts = products.copyWithin();
         sortProducts(sortSelect.value);
+    });
+}
+
+function addBrowseShelfHandlers(){
+    productShelf.addEventListener("click", (e)=>{
+        const clickable = e.target;
+
+        // Only register tagged elements
+        if(clickable.classList.contains("productClickable")){
+            // Handle image and title clicks
+            if(clickable.nodeName === "P" || clickable.nodeName === "IMG"){
+                // Stop links from going to the page top
+                e.preventDefault();
+                alert(`To Product Page - Product ID: ${clickable.dataset.id}`);
+            }
+
+            // Handle add-to-cart button clicks
+            if(clickable.nodeName === "BUTTON"){
+                alert(`Add to Cart - Product ID: ${clickable.dataset.id}`);
+            }
+        }
     });
 }
 
