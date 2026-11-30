@@ -262,7 +262,7 @@ function addHomeViewShelfHandler(){
 }
 
 function populateFeaturedProducts(){
-    const cardAmount = 4;
+    const cardAmount = 5;
     const featuredProducts = [];
     // Get random prodcuts
     for(let i=0; i<cardAmount; i++){
