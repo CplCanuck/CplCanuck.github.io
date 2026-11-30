@@ -40,10 +40,6 @@ function clearCardShelf(target){
 
 function createCard(product, template){
     const clone = template.content.cloneNode(true);
-    
-    // li tag
-    const li = clone.querySelector("li");
-    //li.addEventListener("click", (e)=>{ onProductClick(e, product); });
 
     // img tag
     const img = clone.querySelector("img");

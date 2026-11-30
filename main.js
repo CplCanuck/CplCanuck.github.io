@@ -42,6 +42,12 @@ const productReviewTemplate = document.querySelector("#productReviewTemplate");
 // Get Shopping Cart View nodes from document
 const conditionalShoppingCart = document.querySelector("#conditionalShoppingCart");
 const cartEmptySection = document.querySelector("#cartEmptySection");
+const cartItemsList = document.querySelector("#cartItemsList");
+const cartItemTemplate = document.querySelector("#cartItemTemplate");
+const summaryMerchandiseValue = document.querySelector("#summaryMerchandiseValue");
+const summaryShippingValue = document.querySelector("#summaryShippingValue");
+const summaryTaxValue = document.querySelector("#summaryTaxValue");
+const summaryTotalValue = document.querySelector("#summaryTotalValue");
 
 
 const dataURL = "https://dummyjson.com/products?limit=100";
@@ -70,6 +76,28 @@ const Sorts = Object.freeze({
     CATEGORY: "category",
     CATEGORY_REVERSE: "category-reverse"
 });
+
+const ShippingCosts = Object.freeze({
+    CA: Object.freeze({
+        STANDARD: 10,
+        EXPRESS: 25,
+        PRIORITY: 35
+    }),
+    US: Object.freeze({
+        STANDARD: 15,
+        EXPRESS: 25,
+        PRIORITY: 50
+    }),
+    INT: Object.freeze({
+        STANDARD: 20,
+        EXPRESS: 30,
+        PRIORITY: 50
+    }) 
+});
+
+let shippingCost = 0;
+const canadianTaxRate = 1.05;
+let taxCost = 0;
 
 
 
@@ -691,7 +719,7 @@ function addToCart(productId, quantity){
         return p.id === Number(productId);
     });
 
-    if(product || product.id === 0){
+    if(product){
         if(quantity < 0){
             console.error(`Tried to Add Negative Amount (${quantity}) to ${product.title} in cart.`);
         } else {
@@ -705,14 +733,20 @@ function addToCart(productId, quantity){
                 return;
             }
 
-            cart[product.id] = cart[product.id] + 1; 
-            console.log(`Added ${quantity} of ${product.title} to cart`);
-            console.log(`Total ${product.title}: ${cart[productId]}`);
+            cart[product.id] = cart[product.id] + 1;
         }
     } else {
         console.error(product);
         console.error(`No product by Product ID "${productId}" was found.`);
     }
+}
+
+function decrementFromCart(productId){
+    if(!cart[productId] || cart[productId] === 0)
+        return;
+
+    cart[productId] = cart[productId] - 1;
+    refreshShoppingCart();
 }
 
 function refreshShoppingCart(){
@@ -724,6 +758,11 @@ function refreshShoppingCart(){
         conditionalShoppingCart.classList.remove("hidden");
         cartEmptySection.classList.add("hidden");
 
+        // Remove Old Shopping Cart Items
+        cartItemsList.replaceChildren();
+
+
+        let merchandiseCost = 0;
         // Populate Shopping Cart
         for(let property in cart){
             // Make sure it's a property we assigned
@@ -731,16 +770,77 @@ function refreshShoppingCart(){
             if(Object.prototype.hasOwnProperty.call(cart, property)){
                 // Make sure there are at least 1 of these items in the cart
                 if(cart[property] >= 1){
-                    console.log(`Product Id: ${property} (${cart[property]})`);
+                    const item = createShoppingCartItem(property, cart[property]);
+                    // Make sure we get back an shopping cart item element
+                    if(item){
+                        cartItemsList.appendChild(item);
+                    }
+
+                    // Add to subtotal
+                    const price = products.find( (p)=>{ return p.id === Number(property); }).price;
+                    const quantity = cart[property];
+                    merchandiseCost += (price * quantity);
                 }
             }
         }
+
+        // Set Total Merchandise Cost
+        merchandiseCost = Number.parseFloat(merchandiseCost).toFixed(2); // Round to nearest cent
+        updateSummary(merchandiseCost);
     } else {
         // Hide Shopping Cart
         conditionalShoppingCart.classList.add("hidden");
         cartEmptySection.classList.remove("hidden");
     }
 
+}
+
+function updateSummary(merchandiseCost){
+    summaryMerchandiseValue.textContent = `$${merchandiseCost}`;
+        
+    // Set Shipping
+    shippingCost = Number.parseFloat(shippingCost).toFixed(2); // Round to nearest cent
+    summaryShippingValue.textContent = `$${shippingCost}`;
+    
+    // Set Tax Cost
+    taxCost = Number.parseFloat(taxCost).toFixed(2); // Round to nearest cent
+    summaryTaxValue.textContent = `$${taxCost}`;
+    
+    // Set Total Cost
+    const total = Number(merchandiseCost) + Number(shippingCost) + Number(taxCost);
+    summaryTotalValue.textContent = `$${total}`;
+}
+
+function createShoppingCartItem(productId, quantity){
+    // Get product
+    const product = products.find( (p)=>{
+        return p.id === Number(productId);
+    });
+
+    // Early exit if we don't have a product by the given id
+    if(!product)
+        return;
+
+    const clone = cartItemTemplate.content.cloneNode(true);
+
+    clone.querySelector(".cartItem").addEventListener("click", (e)=>{
+        if(e.target.classList.contains("removeItem"))
+            decrementFromCart(product.id);
+    });
+
+    const img = clone.querySelector(".itemThumbnail");
+    img.src = product.thumbnail;
+    img.title = product.title;
+    img.alt = product.title;
+
+    clone.querySelector(".itemTitle").textContent = product.title;
+    clone.querySelector(".itemPrice").textContent = `$${product.price}`;
+    clone.querySelector(".itemQuantity").textContent = quantity;
+    clone.querySelector(".itemSubtotal").textContent = `$${product.price * quantity}`;
+
+    console.log(`Product Id: ${product.id} (${quantity})`);
+
+    return clone;
 }
 
 
