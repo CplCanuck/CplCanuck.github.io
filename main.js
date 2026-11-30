@@ -95,9 +95,9 @@ const ShippingCosts = Object.freeze({
     }) 
 });
 
-let shippingCost = 0;
-const canadianTaxRate = 1.05;
-let taxCost = 0;
+const canadianTaxRate = 0.05;
+let shippingCost = ShippingCosts.CA.STANDARD; // Initial Value
+let shippingTo = ShippingCosts.CA; // Initial Values
 
 
 
@@ -114,6 +114,7 @@ flushCache(); //! TEST
     addAboutUsButtonHandlers();
     addBrowseHandlers();
     addSingleProductHandlers();
+    addShoppingCartHandlers();
     initializeProducts();
 })();
 
@@ -714,6 +715,73 @@ function setProductDisplay(product){
 
 
 /* Shopping Cart View Functions */
+function addShoppingCartHandlers(){
+    addShoppingCartShippingHandlers();
+    addShoppingCartCheckoutHandler();
+}
+
+function addShoppingCartCheckoutHandler(){
+
+}
+
+function addShoppingCartShippingHandlers(){
+    const shippingMethod = document.querySelector("#shippingMethod");
+    const shippingCountry = document.querySelector("#shippingCountry");
+
+    shippingMethod.addEventListener("change", ()=>{
+        const method = shippingMethod.value;
+        updateShippingCost(method);
+    });
+
+    shippingCountry.addEventListener("change", ()=>{
+        const country = shippingCountry.value;
+
+        switch(country){
+            case "CA":
+                shippingTo = ShippingCosts.CA;
+                break;
+            case "US":
+                shippingTo = ShippingCosts.US;
+                break;
+            case "INT":
+                shippingTo = ShippingCosts.INT;
+                break;
+            default:
+                console.error(`Unknown Shipping Country: ${country}`);
+                break;
+        }
+
+        updateShippingCost(shippingMethod.value);
+    });
+}
+
+function calculateTax(amount){
+    if(shippingTo == ShippingCosts.CA){
+        return amount * canadianTaxRate;
+    } else {
+        return amount;
+    }
+}
+
+function updateShippingCost(method){
+    switch(method){
+        case "STANDARD":
+            shippingCost = shippingTo.STANDARD;
+            break;
+        case "EXPRESS":
+            shippingCost = shippingTo.EXPRESS;
+            break;
+        case "PRIORITY":
+            shippingCost = shippingTo.PRIORITY;
+            break;
+        default:
+            console.error(`Unknown Shipping Method: ${method}`);
+            break;
+    }
+
+    refreshShoppingCart();
+}
+
 function addToCart(productId, quantity){
     const product = products.find( (p)=>{
         return p.id === Number(productId);
@@ -803,8 +871,13 @@ function updateSummary(merchandiseCost){
     summaryShippingValue.textContent = `$${shippingCost}`;
     
     // Set Tax Cost
+    let taxCost = calculateTax(merchandiseCost);
     taxCost = Number.parseFloat(taxCost).toFixed(2); // Round to nearest cent
-    summaryTaxValue.textContent = `$${taxCost}`;
+    if(shippingTo == ShippingCosts.CA){
+        summaryTaxValue.textContent = `(Canadian Rate: ${canadianTaxRate}) $${taxCost}`;
+    } else {
+        summaryTaxValue.textContent = `$${taxCost}`;
+    }
     
     // Set Total Cost
     const total = Number(merchandiseCost) + Number(shippingCost) + Number(taxCost);
@@ -837,8 +910,6 @@ function createShoppingCartItem(productId, quantity){
     clone.querySelector(".itemPrice").textContent = `$${product.price}`;
     clone.querySelector(".itemQuantity").textContent = quantity;
     clone.querySelector(".itemSubtotal").textContent = `$${product.price * quantity}`;
-
-    console.log(`Product Id: ${product.id} (${quantity})`);
 
     return clone;
 }
