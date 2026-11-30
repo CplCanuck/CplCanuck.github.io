@@ -14,6 +14,7 @@ const loadingCardTemplate = document.querySelector("template#loadingCard");
 const shelfError = document.querySelector("div#shelfErrorDisplay p");
 const viewNodes = document.querySelectorAll(".view");
 const aboutUsPopup = document.querySelector("dialog#aboutUs");
+const cartCounter = document.querySelector("#cartCounter");
 
 // Get Single Product View nodes from document
 /* NOTE: This seems incredibly verbose and a little bit of an eyesore to me,
@@ -185,6 +186,23 @@ function addHeaderLinks(){
     });
 }
 
+function updateCartTotal(){
+    let total = 0;
+
+    for(let property in cart){
+        // Make sure it's a property we assigned
+        // Source: https://stackoverflow.com/questions/8312459/iterate-through-object-properties
+        if(Object.prototype.hasOwnProperty.call(cart, property)){
+            // Make sure there are at least 1 of these items in the cart
+            if(cart[property] >= 1){
+                const quantity = cart[property];
+                total += quantity;
+            }
+        }
+    }
+
+    cartCounter.textContent = total;
+}
 
 
 /* Browse View Functions */
@@ -301,6 +319,7 @@ function addBrowseShelfHandlers(){
             if(clickable.nodeName === "BUTTON"){
                 // Adds 1 product to the cart
                 addToCart(clickable.dataset.id, 1);
+                updateCartTotal();
             }
         }
     });
@@ -721,7 +740,12 @@ function addShoppingCartHandlers(){
 }
 
 function addShoppingCartCheckoutHandler(){
-
+    document.querySelector("#checkoutButton").addEventListener("click", ()=>{
+        clearCart();
+        refreshShoppingCart();
+        setView(Views.HOME);
+        addToast("Checked Out! A copy of your receipt has been sent to your email.");
+    });
 }
 
 function addShoppingCartShippingHandlers(){
@@ -807,6 +831,7 @@ function addToCart(productId, quantity){
         console.error(product);
         console.error(`No product by Product ID "${productId}" was found.`);
     }
+    updateCartTotal();
 }
 
 function decrementFromCart(productId){
@@ -815,10 +840,12 @@ function decrementFromCart(productId){
 
     cart[productId] = cart[productId] - 1;
     refreshShoppingCart();
+    updateCartTotal();
 }
 
 function clearCart(){
     cart = {};
+    updateCartTotal();
 }
 
 function refreshShoppingCart(){
@@ -884,7 +911,8 @@ function updateSummary(merchandiseCost){
     }
     
     // Set Total Cost
-    const total = Number(merchandiseCost) + Number(shippingCost) + Number(taxCost);
+    let total = Number(merchandiseCost) + Number(shippingCost) + Number(taxCost);
+    total = Number.parseFloat(total).toFixed(2); // Round to nearest cent
     summaryTotalValue.textContent = `$${total}`;
 }
 
