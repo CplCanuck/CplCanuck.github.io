@@ -772,7 +772,15 @@ function setProductDisplay(product){
     productAvailability.textContent = product.availabilityStatus;
     productDescription.textContent = product.description;
 
-    productQuantity.max = product.stock;
+    // Update max you can add to cart
+    if(cart[product.id]){
+        productQuantity.max = product.stock - Number(cart[product.id]);
+        if(productQuantity.value > productQuantity.max){
+            productQuantity.value = productQuantity.max;
+        }
+    } else {
+        productQuantity.max = product.stock;
+    }
 
 
     /* Specifications */
