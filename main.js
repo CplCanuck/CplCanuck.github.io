@@ -16,6 +16,8 @@ const shelfError = document.querySelector("div#shelfErrorDisplay p");
 const viewNodes = document.querySelectorAll(".view");
 const aboutUsPopup = document.querySelector("dialog#aboutUs");
 const cartCounter = document.querySelector("#cartCounter");
+const toastList = document.querySelector("#toastList");
+const toastTemplate = document.querySelector("#toastTemplate");
 
 // Get Single Product View nodes from document
 /* NOTE: This seems incredibly verbose and a little bit of an eyesore to me,
@@ -110,10 +112,8 @@ let shippingTo = ShippingCosts.CA; // Initial Values
     Driver Code
     -=-=-=-=-=-
 */
-flushCache(); //! TEST
 // Page Start up
 (()=> {
-    setView(Views.SHOPPING_CART); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
     addHomeViewHandlers();
@@ -147,7 +147,25 @@ function capitalizeFirstLetter(str) {
 }
 
 function addToast(text){
-    console.log(`Toast: ${text}`);
+    const clone = toastTemplate.content.cloneNode(true);
+    const duration = 5000;
+    const fadeOutDuration = 1000; // Hard-coded in template
+
+    const div = clone.querySelector("div")
+    div.textContent = text;
+
+    // Add Toast to DOM
+    toastList.appendChild(clone);
+    
+    // Start Fade out
+    setTimeout(() => {
+        div.classList.replace("opacity-100", "opacity-0");
+    }, duration - fadeOutDuration);
+
+    // Remove Toast from DOM after a timeout
+    setTimeout( ()=>{
+        toastList.removeChild(div);
+    }, duration);
 }
 
 

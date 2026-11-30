@@ -41,6 +41,12 @@
         </div>
     </header>
 
+    <div id="toastList" class="fixed top-0 right-0 z-50 flex h-screen w-48 flex-col items-end justify-end gap-2 p-4 pointer-events-none">
+        <template id="toastTemplate">
+            <div class="w-full max-w-full rounded-lg border border-mist-300 bg-mist-50/95 px-3 py-2 text-xs leading-snug text-mist-900 shadow-sm backdrop-blur-xs transition-opacity opacity-100 duration-1000"></div>
+        </template>
+    </div>
+
     <section id="homeView" class="view flex-1 bg-mist-50 text-mist-950">
         <div class="mx-auto max-w-7xl px-4 pt-6 pb-10">
             <div id="heroImage" class="relative h-64 overflow-hidden rounded-sm bg-neutral-900 shadow-sm">
