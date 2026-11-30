@@ -877,7 +877,7 @@ function calculateTax(amount){
     if(shippingTo == ShippingCosts.CA){
         return amount * canadianTaxRate;
     } else {
-        return amount;
+        return 0;
     }
 }
 
