@@ -998,9 +998,14 @@ function refreshShoppingCart(){
 function updateSummary(merchandiseCost){
     summaryMerchandiseValue.textContent = `$${merchandiseCost}`;
         
-    // Set Shipping
-    shippingCost = Number.parseFloat(shippingCost).toFixed(2); // Round to nearest cent
-    summaryShippingValue.textContent = `$${shippingCost}`;
+    /* Set Shipping */
+    // If total merchandise cost is over 500, shipping is free
+    if(Number(merchandiseCost) > 500){
+        summaryShippingValue.textContent = `$0.00`;
+    } else {
+        shippingCost = Number.parseFloat(shippingCost).toFixed(2); // Round to nearest cent
+        summaryShippingValue.textContent = `$${shippingCost}`;
+    }
     
     // Set Tax Cost
     let taxCost = calculateTax(merchandiseCost);
