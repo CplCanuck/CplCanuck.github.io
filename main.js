@@ -53,7 +53,7 @@ const summaryTotalValue = document.querySelector("#summaryTotalValue");
 const dataURL = "https://dummyjson.com/products?limit=100";
 let products = [];
 let filteredProducts = [];
-const cart = {};
+let cart = {};
 const categories = new Set();
 const tags = new Set();
 const productsKey = "products"
@@ -815,6 +815,10 @@ function decrementFromCart(productId){
 
     cart[productId] = cart[productId] - 1;
     refreshShoppingCart();
+}
+
+function clearCart(){
+    cart = {};
 }
 
 function refreshShoppingCart(){
