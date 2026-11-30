@@ -1000,12 +1000,11 @@ function updateSummary(merchandiseCost){
         
     /* Set Shipping */
     // If total merchandise cost is over 500, shipping is free
-    if(Number(merchandiseCost) > 500){
-        summaryShippingValue.textContent = `$0.00`;
-    } else {
-        shippingCost = Number.parseFloat(shippingCost).toFixed(2); // Round to nearest cent
-        summaryShippingValue.textContent = `$${shippingCost}`;
-    }
+    let tempShippingcost = shippingCost;
+    if(Number(merchandiseCost) > 500)
+        tempShippingcost = 0;
+    tempShippingcost = Number.parseFloat(tempShippingcost).toFixed(2); // Round to nearest cent
+    summaryShippingValue.textContent = `$${tempShippingcost}`;
     
     // Set Tax Cost
     let taxCost = calculateTax(merchandiseCost);
@@ -1017,7 +1016,7 @@ function updateSummary(merchandiseCost){
     }
     
     // Set Total Cost
-    let total = Number(merchandiseCost) + Number(shippingCost) + Number(taxCost);
+    let total = Number(merchandiseCost) + Number(tempShippingcost) + Number(taxCost);
     total = Number.parseFloat(total).toFixed(2); // Round to nearest cent
     summaryTotalValue.textContent = `$${total}`;
 }
