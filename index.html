@@ -81,22 +81,6 @@
                         </div>
                     </div>
                 </li>
-
-                <template id="featuredCard">
-                    <li class="flex flex-col bg-mist-800 w-50 p-3 rounded-xl border border-mist-700 shadow-md">
-                        <img src="" alt="" class="bg-neutral-50 rounded-t-lg overflow-hidden object-contain">
-                        <div class="flex mt-1 p-1.5 rounded-b-lg bg-mist-300 border border-mist-700/50 grow">
-                            <div class="flex flex-col grow mr-1">
-                                <p class="cardTitle font-semibold tracking-tight">Title</p>
-                                <hr>
-                                <p class="cardPrice font-medium text-mist-600 text-sm">$pri.ce</p>
-                            </div>
-                            <button class="flex-none w-10 h-10 text-white bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 border border-emerald-400/30 rounded-lg flex items-center center justify-center">
-                                +
-                            </button>
-                        </div>
-                    </li>
-                </template>
             </ul>
         </div>
     </section>
@@ -352,15 +336,14 @@
                                 Quantity
                             </label>
                             <input
-                                id="product-quantity"
+                                id="productQuantity"
                                 type="number"
                                 min="1"
-                                placeholder="1"
-                                value=""
+                                value="1"
                                 class="w-20 rounded-sm border border-mist-300 bg-mist-50 px-3 py-2 text-center text-sm font-medium text-mist-900"
                             />
                             <button
-                                id="add-to-cart-btn"
+                                id="addToCartBtn"
                                 type="button"
                                 class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-mist-800 px-5 py-2.5 text-sm font-semibold text-mist-50 transition hover:bg-mist-600"
                             >

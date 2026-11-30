@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
 */
 // Get nodes from document
 const productShelf = document.querySelector("ul#productShelf");
+const featuredProductsShelf = document.querySelector("ul#featuredProductsShelf");
 const productCardTemplate = document.querySelector("template#productCard");
 const loadingCardTemplate = document.querySelector("template#loadingCard");
 const shelfError = document.querySelector("div#shelfErrorDisplay p");
@@ -39,6 +40,8 @@ const specShipping = document.querySelector("#specShipping");
 const specReturnPolicy = document.querySelector("#specReturnPolicy");
 const productReviewsList = document.querySelector("#productReviewsList");
 const productReviewTemplate = document.querySelector("#productReviewTemplate");
+const addToCartBtn = document.querySelector("#addToCartBtn");
+const productQuantity = document.querySelector("#productQuantity");
 
 // Get Shopping Cart View nodes from document
 const conditionalShoppingCart = document.querySelector("#conditionalShoppingCart");
@@ -113,6 +116,7 @@ flushCache(); //! TEST
     setView(Views.SHOPPING_CART); //! TEST
     addHeaderLinks();
     addAboutUsButtonHandlers();
+    addHomeViewHandlers();
     addBrowseHandlers();
     addSingleProductHandlers();
     addShoppingCartHandlers();
@@ -205,6 +209,56 @@ function updateCartTotal(){
 }
 
 
+
+/* Home View Functions */
+function addHomeViewHandlers(){
+    addHomeViewShelfHandler();
+}
+
+function addHomeViewShelfHandler(){
+    featuredProductsShelf.addEventListener("click", (e)=>{
+        const clickable = e.target;
+
+        // Only register tagged elements
+        if(clickable.classList.contains("productClickable")){
+            // Handle image and title clicks
+            if(clickable.nodeName === "P" || clickable.nodeName === "IMG"){
+                /* NOTE: Slightly bad, because we're trusting the user to not change
+                the product id in the html dataset.
+                Technically the user could view products in our database that
+                we're choosing not to display by setting the product id,
+                but at the moment, I can't think of a better way of
+                the top of my ol' dome.
+                Same with the add-to-card button. */
+                setViewSingleProduct(clickable.dataset.id);
+            }
+
+            // Handle add-to-cart button clicks
+            if(clickable.nodeName === "BUTTON"){
+                // Adds 1 product to the cart
+                addToCart(clickable.dataset.id, 1);
+                updateCartTotal();
+            }
+        }
+    });
+}
+
+function populateFeaturedProducts(){
+    const cardAmount = 4;
+    const featuredProducts = [];
+    // Get random prodcuts
+    for(let i=0; i<cardAmount; i++){
+        // Credit for random in range: https://stackoverflow.com/questions/1527803/generating-random-whole-numbers-in-javascript-in-a-specific-range
+        const cardId = Math.floor(Math.random() * (products.length + 1));
+        featuredProducts.push(products[cardId]);
+    }
+
+    // Add Featured Cards to Featured Shelf
+    setCardShelf(featuredProducts, featuredProducts.length, featuredProductsShelf, productCardTemplate);
+}
+
+
+
 /* Browse View Functions */
 async function fetchProducts() {
     if (!isCached(productsKey)){
@@ -253,6 +307,8 @@ async function fetchProducts() {
     } else {
         products = getCache(productsKey);
     }
+    
+    populateFeaturedProducts();
 }
 
 function addBrowseHandlers(){
@@ -627,6 +683,7 @@ function disableAboutUs(){
 /* Singe Product View Functions */
 function addSingleProductHandlers(){
     addSpTabHandlers();
+    addSpAddToCartButtonHandler();
 }
 
 function addSpTabHandlers(){
@@ -643,6 +700,13 @@ function addSpTabHandlers(){
     tab_reviews.addEventListener("click", ()=>{
         reviews.classList.remove("hidden");
         specifications.classList.add("hidden");
+    });
+}
+
+function addSpAddToCartButtonHandler(){
+    addToCartBtn.addEventListener("click", (e)=>{
+        let id = e.target.dataset.id;
+        addToCart(id, productQuantity.value);
     });
 }
 
@@ -690,6 +754,8 @@ function setProductDisplay(product){
     productAvailability.textContent = product.availabilityStatus;
     productDescription.textContent = product.description;
 
+    productQuantity.max = product.stock;
+
 
     /* Specifications */
     specWeight.textContent = product.weight;
@@ -729,6 +795,8 @@ function setProductDisplay(product){
 
         productReviewsList.appendChild(clone);
     });
+
+    addToCartBtn.dataset.id = product.id;
 }
 
 
@@ -825,7 +893,14 @@ function addToCart(productId, quantity){
                 return;
             }
 
-            cart[product.id] = cart[product.id] + 1;
+            cart[product.id] = Number(cart[product.id]) + Number(quantity);
+            addToast(`Added (${quantity}) ${product.title} to cart.`)
+
+            // Update max you can add to cart
+            productQuantity.max = product.stock - Number(cart[product.id]);
+            if(productQuantity.value > productQuantity.max){
+                productQuantity.value = productQuantity.max;
+            }
         }
     } else {
         console.error(product);
