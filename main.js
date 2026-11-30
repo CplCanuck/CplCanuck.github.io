@@ -915,7 +915,7 @@ function addToCart(productId, quantity){
 
             // Make sure they can't add more than we have in stock
             if((product.stock - cart[product.id] - quantity) < 0){
-                addToast(`Can't add (${quantity}) "${product.title}" to cart: Amount in cart would exceed our stock (${product.stock}).`);
+                addToast(`Can't add (${quantity}) "${product.title}" to cart: Amount in cart would exceed our stock (${product.stock}). You currently have (${cart[product.id]}) in your cart.`);
                 return;
             }
 
